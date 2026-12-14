@@ -1,0 +1,26 @@
+
+:root {
+  /* Colors */
+  --color-primary: #7849BC;
+  /* --color-secondary: ??; */
+  --color-cta-active: #1F303F;
+
+  --color-cta-hover: #1F303F;
+
+  --color-background: #111A23;
+  --color-background-transparent: #182530;
+
+  --color-background-text: #FFFFFF;
+
+  /* Spacing */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+body {
+  margin: 0;
+}
