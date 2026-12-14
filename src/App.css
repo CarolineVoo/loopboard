@@ -13,6 +13,10 @@
   margin: 0 auto;
 }
 
+
+/**********************/
+/* DELETE THIS LATER */
+/*********************/
 .image {
   position: absolute;
   z-index: 2;
@@ -21,4 +25,15 @@
   background-color: black;
   display: flex;
   justify-content: center;
+}
+
+@media screen and (max-width: 768px) {
+  .image {
+    align-items: center;
+  }
+
+  img {
+    width: 100%;
+    height: fit-content;
+  }
 }

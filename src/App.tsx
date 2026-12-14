@@ -5,8 +5,17 @@ import Overview from "./pages/Overview/Overview";
 import Settings from "./pages/Settings/Settings";
 import Stats from "./pages/Stats/Stats";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
+import { useEffect } from "react";
 
 function App() {
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      window.location.reload();
+    }, 60 * 60 * 1000)
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <HashRouter>
       <div className="loopboard">
@@ -21,9 +30,9 @@ function App() {
           </Routes>
         </main>
       
-        {/* <div className="image">
+        <div className="image">
           <img src="src/assets/images/meny.jpg" />
-        </div> */}
+        </div>
       </div>
     </HashRouter>
   );
