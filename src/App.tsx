@@ -6,6 +6,7 @@ import Settings from "./pages/Settings/Settings";
 import Stats from "./pages/Stats/Stats";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
 import { useEffect } from "react";
+import image from "./assets/images/meny.jpg";
 
 function App() {
 
@@ -31,7 +32,7 @@ function App() {
         </main>
       
         <div className="image">
-          <img src="src/assets/images/meny.jpg" />
+          <img src={image} alt="Meny" />
         </div>
       </div>
     </HashRouter>
