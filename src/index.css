@@ -6,6 +6,10 @@ Desktop	min-width: 1024px
 
 */
 
+:root {
+  background-color: var(--color-background);
+}
+
 /* :root {
   --text: #6b6375;
   --text-h: #08060d;
