@@ -20,6 +20,10 @@ function App() {
             <Route path="/stats" element={<Stats />} />
           </Routes>
         </main>
+      
+        {/* <div className="image">
+          <img src="src/assets/images/meny.jpg" />
+        </div> */}
       </div>
     </HashRouter>
   );
