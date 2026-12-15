@@ -1,0 +1,4 @@
+.section {
+  border-bottom: 2px solid var(--color-background-transparent);
+  padding: var(--spacing-lg) var(--spacing-md)
+}
