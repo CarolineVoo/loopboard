@@ -1,16 +1,21 @@
-
 :root {
   /* Colors */
-  --color-primary: #7849BC;
-  /* --color-secondary: ??; */
-  --color-cta-active: #1F303F;
+  --background: #0B0B12;
+  --card-background: #151520;
+  --primary: #7136C8;
+  --secondary: #3A2062;
+  --accent: #8B5CF6;
+  --border: #29293A;
+  --text-primary: #F5F3FF;
+  --text-secondary: #A5A3BD;
 
-  --color-cta-hover: #1F303F;
-
-  --color-background: #111A23;
-  --color-background-transparent: #182530;
-
-  --color-background-text: #FFFFFF;
+  /* Fonts */
+  --font-xxsmall: 12px;
+  --font-xsmall: 14px;
+  --font-small: 16px;
+  --font-xregular: 18px;
+  --font-regular: 24px;
+  --font-large: 32px;
 
   /* Spacing */
   --spacing-xxs: 4px;
@@ -19,6 +24,18 @@
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
+
+  /* Border radius */
+  --border-radius-xxs: 2px;
+  --border-radius-xs: 4px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+
+  /* Border width */
+  --border-width-sm: 1px;
+  --border-width: 2px;
+
 }
 
 body {

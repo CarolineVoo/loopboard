@@ -7,7 +7,7 @@ Desktop	min-width: 1024px
 */
 
 :root {
-  background-color: var(--color-background);
+  background-color: var(--background);
 }
 
 /* :root {

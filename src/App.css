@@ -1,12 +1,12 @@
 .loopboard {
   display: flex;
-  background-color: var(--color-background);
+  background-color: var(--background);
   font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", "Oxygen Sans", Ubuntu, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
-  color: var(--color-background-text);
+  color: var(--text-primary);
 }
 .main-content {
   display: block;
-  /* background-color: var(--color-background-transparent); */
+  /* background-color: var(--card-background); */
   width: 1200px;
   max-width: 1200px;
   padding: 0 var(--spacing-xl);
