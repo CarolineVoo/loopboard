@@ -1,0 +1,64 @@
+  .page-header {
+    display: flex;
+    padding: var(--spacing-lg) 0;
+    border-bottom: var(--border-width-sm) solid var(--border);
+
+    p {
+      margin: 0;
+    }
+
+    .title {
+      h1 {
+        margin: 0 0 var(--spacing-xs) 0;
+      }
+    }
+
+    .ingress {
+      color: var(--text-secondary);
+    }
+
+    .icon {
+      display: block;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      margin-top: var(--spacing-xxs);
+      margin-right: var(--spacing-lg);
+    }
+
+    .icon-home {
+      min-width: 35px;
+      width: 35px;
+      height: 35px;
+      background: url('../../../assets/icons/home.svg');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .icon-settings {
+      background: url('../../../assets/icons/settings.svg');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .icon-stats {
+      background: url('../../../assets/icons/stats.svg');
+      background-position: center;
+      background-size: cover;
+    }
+
+    @media screen and (max-width: 768px) {
+      .icon {
+        min-width: 35px;
+        width: 35px;
+        height: 35px;
+      }
+
+      .icon-home {
+        min-width: 30px;
+        width: 30px;
+        height: 30px;
+      }
+
+    }
+  }

@@ -36,6 +36,7 @@
   --border-width-sm: 1px;
   --border-width: 2px;
 
+  --mobile-break-point: 767px;
 }
 
 body {

@@ -1,0 +1,21 @@
+import "./PageHeader.css";
+
+interface PageHeaderProps {
+  title: string;
+  iconType: "home" | "settings" | "stats";
+  ingress?: string;
+}
+
+function PageHeader({ title, iconType, ingress }: PageHeaderProps) {
+  return (
+    <div className="page-header">
+      <div className={`icon icon-${iconType}`}></div>
+      <span className="title">
+        <h1>{title}</h1>
+        {ingress && <p className="ingress">{ingress}</p>}
+      </span>
+    </div>
+  );
+}
+
+export default PageHeader;

@@ -1,41 +1,58 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
-import './assets/styles/variables.css';
+import "./assets/styles/variables.css";
 import Overview from "./pages/Overview/Overview";
 import Settings from "./pages/Settings/Settings";
 import Stats from "./pages/Stats/Stats";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import image from "./assets/images/meny.jpg";
+import MobileNavigation from "./components/layout/MobileNavigation/MobileNavigation";
 
 function App() {
+  const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      window.location.reload();
-    }, 60 * 60 * 1000)
-    return () => clearInterval(interval)
-  }, [])
+    const interval = setInterval(
+      () => {
+        window.location.reload();
+      },
+      60 * 60 * 1000,
+    );
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <HashRouter>
-      <div className="loopboard">
-        <Sidebar />
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Navigate to="/overview" />} />
+    <>
+      <MobileNavigation onMenuClick={() => setIsSideBarOpen(!isSideBarOpen)} />
+      <HashRouter>
+        <div className="loopboard">
+          {isSideBarOpen && (
+            <div
+              className="side-bar-overlay"
+              onClick={() => setIsSideBarOpen(false)}
+            ></div>
+          )}
+          <Sidebar
+            isOpen={isSideBarOpen}
+            onClose={() => setIsSideBarOpen(false)}
+          />
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<Navigate to="/overview" />} />
 
-            <Route path="/overview" element={<Overview />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/stats" element={<Stats />} />
-          </Routes>
-        </main>
-      
-        <div className="image">
-          <img src={image} alt="Meny" />
+              <Route path="/overview" element={<Overview />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/stats" element={<Stats />} />
+            </Routes>
+          </main>
+
+          <div className="image">
+            <img src={image} alt="Meny" />
+          </div>
         </div>
-      </div>
-    </HashRouter>
+      </HashRouter>
+    </>
   );
 }
 

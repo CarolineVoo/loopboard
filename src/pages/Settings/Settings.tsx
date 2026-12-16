@@ -1,6 +1,7 @@
-import { useState } from "react";
-import ImageUpload from "../../components/common/image-upload/ImageUpload";
 import "./Settings.css";
+import { useState } from "react";
+import ImageUpload from "../../components/common/ImageUpload/ImageUpload";
+import PageHeader from "../../components/common/PageHeader/PageHeader";
 
 function Settings() {
   const [image, setImage] = useState<File | null>();
@@ -12,13 +13,11 @@ function Settings() {
   return (
     <>
       <div className="settings">
-        <div className="header">
-          <div className="icon-settings"></div>
-          <span className="title">
-            <h1>Settings</h1>
-            <p className="ingress">Update the loop board content below.</p>
-          </span>
-        </div>
+        <PageHeader
+          title="Settings"
+          iconType="settings"
+          ingress="Upload an image and create a Rapid Question to display on the big screen."
+        />
 
         <div className="section">
           <h3>Slide upload image</h3>

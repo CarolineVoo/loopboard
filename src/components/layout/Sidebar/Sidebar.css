@@ -4,7 +4,7 @@
   padding: 0 var(--spacing-md);
   height: 100vh;
   width: 200px;
-  min-width: 75px;
+  min-width: 200px;
   z-index: 1;
 
   nav {
@@ -34,6 +34,7 @@
   .sidebar-link.active span {
     color: var(--text-primary);
   }
+
 
   .active {
     position: relative;
@@ -83,4 +84,20 @@
     background-size: cover;
   }
 
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+      position: fixed;
+    top: 0;
+    left: -260px;
+    width: 200px;
+    height: 100vh;
+    z-index: 100;
+    transition: left 0.3s ease;
+  }
+}
+
+.sidebar.open {
+  left: 0;
 }

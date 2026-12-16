@@ -1,0 +1,26 @@
+.mobile-nav {
+  display: block;
+  padding: var(--spacing-md) var(--spacing-md);
+
+  button {
+    border: 0;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  .icon-nav {
+    width: 28px;
+    height: 28px;
+    display: block;
+    background: url('../../../assets/icons/nav.svg');
+    background-position: center;
+    background-size: cover;
+  }
+  
+}
+
+@media (min-width: 767px) {
+  .mobile-nav {
+    display: none;
+  }
+  
+}

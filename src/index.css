@@ -10,6 +10,16 @@ Desktop	min-width: 1024px
   background-color: var(--background);
 }
 
+@media screen and (max-width: 768px) {
+  h1 {
+    font-size: var(--font-regular);
+  }
+
+  p {
+     font-size: var(--font-xsmall);
+  }
+}
+
 /* :root {
   --text: #6b6375;
   --text-h: #08060d;
