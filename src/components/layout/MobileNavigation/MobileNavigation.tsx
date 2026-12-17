@@ -1,3 +1,4 @@
+import Icon from "../../common/Icon/Icon";
 import "./MobileNavigation.css";
 
 interface MobileNavigationProps {
@@ -8,7 +9,7 @@ function MobileNavigation({ onMenuClick }: MobileNavigationProps) {
   return (
     <div className="mobile-nav">
       <button onClick={onMenuClick}>
-        <div className="icon-nav"></div>
+        <Icon name="nav" size={28}/>
       </button>
     </div>
   );

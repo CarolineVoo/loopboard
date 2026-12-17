@@ -24,28 +24,32 @@ function App() {
 
   return (
     <>
-      <MobileNavigation onMenuClick={() => setIsSideBarOpen(!isSideBarOpen)} />
       <HashRouter>
         <div className="loopboard">
-          {isSideBarOpen && (
-            <div
-              className="side-bar-overlay"
-              onClick={() => setIsSideBarOpen(false)}
-            ></div>
-          )}
-          <Sidebar
-            isOpen={isSideBarOpen}
-            onClose={() => setIsSideBarOpen(false)}
+          <MobileNavigation
+            onMenuClick={() => setIsSideBarOpen(!isSideBarOpen)}
           />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<Navigate to="/overview" />} />
+          <div className="wrapper">
+            {isSideBarOpen && (
+              <div
+                className="side-bar-overlay"
+                onClick={() => setIsSideBarOpen(false)}
+              ></div>
+            )}
+            <Sidebar
+              isOpen={isSideBarOpen}
+              onClose={() => setIsSideBarOpen(false)}
+            />
+            <main className="main-content">
+              <Routes>
+                <Route path="/" element={<Navigate to="/overview" />} />
 
-              <Route path="/overview" element={<Overview />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/stats" element={<Stats />} />
-            </Routes>
-          </main>
+                <Route path="/overview" element={<Overview />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/stats" element={<Stats />} />
+              </Routes>
+            </main>
+          </div>
 
           <div className="image">
             <img src={image} alt="Meny" />

@@ -34,56 +34,12 @@
   .sidebar-link.active span {
     color: var(--text-primary);
   }
-
-
+  
   .active {
     position: relative;
     background-color: var(--secondary) !important;
     border-radius: var(--border-radius-sm);
   }
-
-  .sidebar-icon {
-    width: 23px;
-    height: 23px;
-    display: block;
-  }
-
-  .sidebar-link.active .icon-overview {
-    background: url('../../../assets/icons/home--light.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
-  .sidebar-link.active .icon-settings {
-    background: url('../../../assets/icons/settings--light.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
-  .sidebar-link.active .icon-stats {
-    background: url('../../../assets/icons/stats--light.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
-  .icon-overview {
-    background: url('../../../assets/icons/home--dark.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
-  .icon-settings {
-    background: url('../../../assets/icons/settings--dark.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
-  .icon-stats {
-    background: url('../../../assets/icons/stats--dark.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
 }
 
 @media (max-width: 767px) {

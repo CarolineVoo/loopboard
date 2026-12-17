@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
+import Icon from "../../common/Icon/Icon";
 
 interface SideBarProps {
   isOpen: boolean;
@@ -17,22 +18,28 @@ function Sidebar({ isOpen, onClose }: SideBarProps) {
             isActive ? "sidebar-link active" : "sidebar-link"
           }
         >
-          <div className="sidebar-icon icon-overview"></div>
-          <span>Overview</span>
+          {({ isActive }) => (
+            <>
+              <Icon name={isActive ? "homeLight" : "homeDark"} />
+              <span>Overview</span>
+            </>
+          )}
         </NavLink>
-        <NavLink 
-          to="/settings" 
-          onClick={onClose} 
-          className="sidebar-link">
-            <div className="sidebar-icon icon-settings"></div>
-            <span>Settings</span>
+        <NavLink to="/settings" onClick={onClose} className="sidebar-link">
+          {({ isActive }) => (
+            <>
+              <Icon name={isActive ? "settingsLight" : "settingsDark"} />
+              <span>Settings</span>
+            </>
+          )}
         </NavLink>
-        <NavLink 
-          to="/stats" 
-          onClick={onClose} 
-          className="sidebar-link">
-            <div className="sidebar-icon icon-stats"></div>
-            <span>Stats</span>
+        <NavLink to="/stats" onClick={onClose} className="sidebar-link">
+          {({ isActive }) => (
+            <>
+              <Icon name={isActive ? "statsLight" : "statsDark"} />
+              <span>Stats</span>
+            </>
+          )}
         </NavLink>
       </nav>
     </aside>

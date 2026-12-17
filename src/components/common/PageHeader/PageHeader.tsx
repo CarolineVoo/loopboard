@@ -1,3 +1,4 @@
+import Icon from "../Icon/Icon";
 import "./PageHeader.css";
 
 interface PageHeaderProps {
@@ -9,7 +10,9 @@ interface PageHeaderProps {
 function PageHeader({ title, iconType, ingress }: PageHeaderProps) {
   return (
     <div className="page-header">
-      <div className={`icon icon-${iconType}`}></div>
+      <div className="icon">
+        <Icon name={iconType} size={35} />
+      </div>
       <span className="title">
         <h1>{title}</h1>
         {ingress && <p className="ingress">{ingress}</p>}

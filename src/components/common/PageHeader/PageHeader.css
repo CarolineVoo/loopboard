@@ -19,46 +19,20 @@
 
     .icon {
       display: block;
-      width: 40px;
-      min-width: 40px;
-      height: 40px;
       margin-top: var(--spacing-xxs);
       margin-right: var(--spacing-lg);
     }
 
-    .icon-home {
-      min-width: 35px;
-      width: 35px;
-      height: 35px;
-      background: url('../../../assets/icons/home.svg');
-      background-position: center;
-      background-size: cover;
-    }
-
-    .icon-settings {
-      background: url('../../../assets/icons/settings.svg');
-      background-position: center;
-      background-size: cover;
-    }
-
-    .icon-stats {
-      background: url('../../../assets/icons/stats.svg');
-      background-position: center;
-      background-size: cover;
-    }
-
+   
     @media screen and (max-width: 768px) {
       .icon {
-        min-width: 35px;
-        width: 35px;
-        height: 35px;
+        margin-right: var(--spacing-md);
       }
-
-      .icon-home {
-        min-width: 30px;
+      .icon svg {
         width: 30px;
         height: 30px;
       }
+
 
     }
   }

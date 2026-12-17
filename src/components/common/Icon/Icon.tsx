@@ -1,0 +1,52 @@
+import HomeIcon from "../../../assets/icons/home.svg?react";
+import HomeLightIcon from "../../../assets/icons/home--light.svg?react";
+import HomeDarkIcon from "../../../assets/icons/home--dark.svg?react";
+import SettingsIcon from "../../../assets/icons/settings.svg?react";
+import SettingsLightIcon from "../../../assets/icons/settings--light.svg?react";
+import SettingsDarkIcon from "../../../assets/icons/settings--dark.svg?react";
+import StatsIcon from "../../../assets/icons/stats.svg?react";
+import StatsLightIcon from "../../../assets/icons/stats--light.svg?react";
+import StatsDarkIcon from "../../../assets/icons/stats--dark.svg?react";
+import NavIcon from "../../../assets/icons/nav.svg?react";
+
+const icons = {
+  home: HomeIcon,
+  homeLight: HomeLightIcon,
+  homeDark: HomeDarkIcon,
+  settings: SettingsIcon,
+  settingsLight: SettingsLightIcon,
+  settingsDark: SettingsDarkIcon,
+  stats: StatsIcon,
+  statsLight: StatsLightIcon,
+  statsDark: StatsDarkIcon,
+  nav: NavIcon
+}
+
+type IconName = keyof typeof icons;
+
+type IconProps = {
+  name: IconName;
+  size?: number;
+};
+
+function Icon({
+  name,
+  size = 24
+}: IconProps) {
+  const SvgIcon = icons[name];
+
+  if(!SvgIcon) {
+    console.warn(`Icon "${name}" not found.`)
+    return;
+  }
+
+  return(
+    <SvgIcon
+      width={size}
+      height={size}
+    />
+  )
+
+}
+
+export default Icon;

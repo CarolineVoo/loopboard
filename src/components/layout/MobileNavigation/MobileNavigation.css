@@ -6,16 +6,7 @@
     border: 0;
     background-color: transparent;
     cursor: pointer;
-  }
-  .icon-nav {
-    width: 28px;
-    height: 28px;
-    display: block;
-    background: url('../../../assets/icons/nav.svg');
-    background-position: center;
-    background-size: cover;
-  }
-  
+  }  
 }
 
 @media (min-width: 767px) {
