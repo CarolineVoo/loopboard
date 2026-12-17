@@ -6,6 +6,10 @@
   svg {
     margin-right: var(--spacing-xxs);
   }
+
+  @media (max-width: 767px) {
+    width: 100%;
+  }
 }
 
 .btn-primary {

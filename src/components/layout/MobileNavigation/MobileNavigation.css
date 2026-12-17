@@ -6,6 +6,7 @@
     border: 0;
     background-color: transparent;
     cursor: pointer;
+    padding: 0;
   }  
 }
 
@@ -13,5 +14,4 @@
   .mobile-nav {
     display: none;
   }
-  
 }
