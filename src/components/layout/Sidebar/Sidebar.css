@@ -7,6 +7,15 @@
   min-width: 200px;
   z-index: 1;
 
+  .logo {
+    margin: 12px 0 24px -12px ;
+    img {
+      width: 75px;
+      height: 75px;
+    }
+  }
+
+
   nav {
     display: flex;
     flex-direction: column;
@@ -34,7 +43,7 @@
   .sidebar-link.active span {
     color: var(--text-primary);
   }
-  
+
   .active {
     position: relative;
     background-color: var(--secondary) !important;
@@ -44,7 +53,7 @@
 
 @media (max-width: 767px) {
   .sidebar {
-      position: fixed;
+    position: fixed;
     top: 0;
     left: -260px;
     width: 200px;

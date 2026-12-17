@@ -8,6 +8,7 @@ interface ImageUploadProps {
 
 function ImageUpload({ onImageChange }: ImageUploadProps) {
   const [image, setImage] = useState<string | null>(null);
+  const [fileInfo, setFileInfo] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -24,6 +25,7 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
 
     const imageUrl = URL.createObjectURL(file);
     setImage(imageUrl);
+    setFileInfo(file);
 
     onImageChange(file);
   };
@@ -37,6 +39,14 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
     if (file) {
       handleFile(file);
     }
+  };
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes < 1024 * 1024) {
+      return `${(bytes / 1024).toFixed(1)}KB`;
+    }
+
+    return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
   };
 
   return (
@@ -66,18 +76,26 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
         />
 
         {image ? (
-        <img src={image} alt="Preview" />
-      ) : (
-         <div className="upload-content">
-          <Icon name="upload" size={75} className="icon-upload" />
-          <p className="text">Click to upload or frag and drop</p>
-          <p className="ingress">JPG, PNG or WEBP &#x2022; Max 5MB</p>
-        </div>
-      )}
+          <img src={image} alt="Preview" />
+        ) : (
+          <div className="upload-content">
+            <Icon name="upload" size={75} className="icon-upload" />
+            <p className="text">Click to upload or frag and drop</p>
+            <p className="ingress">JPG, PNG or WEBP &#x2022; Max 5MB</p>
+          </div>
+        )}
       </div>
 
       {image && (
-        <div className="upload-item" onClick={() => setImage(null)}>
+        <div className="upload-item">
+          <Icon name="fileDark" size={24} />
+          <div>
+            <p>{fileInfo?.name}</p>
+            <p className="byte">{fileInfo && formatFileSize(fileInfo.size)}</p>
+          </div>
+          <button className="btn-remove" onClick={() => setImage(null)}>
+              <Icon name="crossDark" size={12} />
+          </button>
           {/* <img src={image} alt="Preview" /> */}
         </div>
       )}

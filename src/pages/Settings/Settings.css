@@ -1,7 +1,39 @@
 .settings {
   .section {
-    border-bottom: 2px solid var(--card-background);
-    padding: var(--spacing-lg) var(--spacing-md)
+    padding: var(--spacing-lg);
+    background-color: var(--card-background);
+    margin: var(--spacing-lg) 0;
+    border: var(--border-width-sm) solid var(--border);
+    border-radius: var(--border-radius-md);
   }
+
+  .header {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+
+    .title {
+      font-size: var(--font-xregular);
+      margin-bottom: var(--spacing-xxs);
+      font-weight: bold;
+    }
+
+    .ingress {
+      font-size: var(--font-xsmall);
+      color: var(--text-secondary);
+    }
+  }
+
+  .content-answers {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    width: 100%;
+
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+    }
+  }
+
 
 }

@@ -9,6 +9,12 @@ import StatsLightIcon from "../../../assets/icons/stats--light.svg?react";
 import StatsDarkIcon from "../../../assets/icons/stats--dark.svg?react";
 import NavIcon from "../../../assets/icons/nav.svg?react";
 import UploadIcon from "../../../assets/icons/upload.svg?react";
+import ImageIcon from "../../../assets/icons/image.svg?react";
+import QuestionIcon from "../../../assets/icons/question.svg?react";
+import FileIcon from "../../../assets/icons/file.svg?react";
+import FileDarkIcon from "../../../assets/icons/file--dark.svg?react";
+import CrossDarkIcon from "../../../assets/icons/cross--dark.svg?react";
+import SaveLightIcon from "../../../assets/icons/save--light.svg?react";
 
 const icons = {
   home: HomeIcon,
@@ -21,10 +27,16 @@ const icons = {
   statsLight: StatsLightIcon,
   statsDark: StatsDarkIcon,
   nav: NavIcon,
-  upload: UploadIcon
+  upload: UploadIcon,
+  image: ImageIcon,
+  question: QuestionIcon,
+  file: FileIcon,
+  fileDark: FileDarkIcon,
+  crossDark: CrossDarkIcon,
+  saveLightIcon: SaveLightIcon
 }
 
-type IconName = keyof typeof icons;
+export type IconName = keyof typeof icons;
 
 type IconProps = {
   name: IconName;

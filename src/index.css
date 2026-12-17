@@ -8,6 +8,10 @@ Desktop	min-width: 1024px
 
 :root {
   background-color: var(--background);
+
+  p {
+    margin: 0;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -16,7 +20,7 @@ Desktop	min-width: 1024px
   }
 
   p {
-     font-size: var(--font-xsmall);
+    font-size: var(--font-xsmall);
   }
 }
 

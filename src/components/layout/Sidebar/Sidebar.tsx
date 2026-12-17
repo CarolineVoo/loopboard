@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
 import Icon from "../../common/Icon/Icon";
+import logo from "../../../assets/images/logo.png";
 
 interface SideBarProps {
   isOpen: boolean;
@@ -10,6 +11,9 @@ interface SideBarProps {
 function Sidebar({ isOpen, onClose }: SideBarProps) {
   return (
     <aside className={`sidebar ${isOpen ? "open" : ""}`}>
+      <div className="logo">
+        <img src={logo} alt="Logo" />
+      </div>
       <nav>
         <NavLink
           to="/overview"

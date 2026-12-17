@@ -1,0 +1,25 @@
+.btn {
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+
+  svg {
+    margin-right: var(--spacing-xxs);
+  }
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--text-primary);
+  border: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-width: 125px;
+  border-radius: var(--border-radius-sm);
+  font-weight: bold;
+  font-size: var(--font-small);
+}
+
+.btn-primary:active {
+  background-color: var(--secondary);
+  color: var(--text-secondary);
+}

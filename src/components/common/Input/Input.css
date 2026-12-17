@@ -1,0 +1,31 @@
+.input-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  label {
+    font-weight: 500;
+    margin-bottom: var(--spacing-xxs);
+  }
+
+  input {
+    border: var(--border-width-sm) solid var(--border);
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-size: var(--font-small);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+  }
+
+  input::placeholder {
+    opacity: 0.3;
+    color: var(--text-secondary);
+  }
+
+   @media screen and (max-width: 768px) {
+      input {
+        padding: var(--spacing-sm);
+        font-size: var(--font-xsmall);
+      }
+    }
+}
