@@ -51,9 +51,9 @@ function App() {
             </main>
           </div>
 
-          <div className="image">
+          {/* <div className="image">
             <img src={image} alt="Meny" />
-          </div>
+          </div> */}
         </div>
       </HashRouter>
     </>

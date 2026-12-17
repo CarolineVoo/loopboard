@@ -8,6 +8,7 @@ import StatsIcon from "../../../assets/icons/stats.svg?react";
 import StatsLightIcon from "../../../assets/icons/stats--light.svg?react";
 import StatsDarkIcon from "../../../assets/icons/stats--dark.svg?react";
 import NavIcon from "../../../assets/icons/nav.svg?react";
+import UploadIcon from "../../../assets/icons/upload.svg?react";
 
 const icons = {
   home: HomeIcon,
@@ -19,7 +20,8 @@ const icons = {
   stats: StatsIcon,
   statsLight: StatsLightIcon,
   statsDark: StatsDarkIcon,
-  nav: NavIcon
+  nav: NavIcon,
+  upload: UploadIcon
 }
 
 type IconName = keyof typeof icons;
@@ -27,11 +29,13 @@ type IconName = keyof typeof icons;
 type IconProps = {
   name: IconName;
   size?: number;
+  className?: string;
 };
 
 function Icon({
   name,
-  size = 24
+  size = 24,
+  className = ""
 }: IconProps) {
   const SvgIcon = icons[name];
 
@@ -44,6 +48,7 @@ function Icon({
     <SvgIcon
       width={size}
       height={size}
+      className={className}
     />
   )
 
