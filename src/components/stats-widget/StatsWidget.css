@@ -160,6 +160,15 @@
     }
   }
 
+  .delete {
+    border-left: var(--border-width) solid var(--border);
+
+    button {
+      background-color: transparent;
+      border: var(--border-width-sm) solid var(--border);
+    }
+  }
+
 
   .tag {
     font-weight: 500;

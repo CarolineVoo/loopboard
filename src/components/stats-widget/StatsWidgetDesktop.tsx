@@ -62,6 +62,10 @@ function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
           </div>
           <div className="pie-chart"></div>
         </div>
+
+        <div className="delete">
+          <button>Delete</button>
+        </div>
       </div>
     </div>
   );
