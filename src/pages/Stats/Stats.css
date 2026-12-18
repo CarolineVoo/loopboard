@@ -1,0 +1,9 @@
+.stats {
+  h2 {
+    margin: 24px 0 4px 0;
+  }
+
+  .ingress {
+    color: var(--text-secondary);
+  }
+}

@@ -24,6 +24,6 @@
 }
 
 .btn-primary:active {
-  background-color: var(--secondary);
+  background-color: var(--primary-subtle);
   color: var(--text-secondary);
 }

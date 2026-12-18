@@ -19,6 +19,10 @@ Desktop	min-width: 1024px
     font-size: var(--font-regular);
   }
 
+  h2, h3 {
+    font-size: var(--font-xregular);
+  }
+
   p {
     font-size: var(--font-xsmall);
   }
