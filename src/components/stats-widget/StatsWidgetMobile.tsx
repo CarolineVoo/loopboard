@@ -21,6 +21,36 @@ function StatsWidgetMobile({}: StatsWidgetMobileProps) {
             </div>
           </div>
         </div>
+        <div className="delete">
+          <button>
+            <Icon name="deleteDark" size={16} />
+          </button>
+        </div>
+      </div>
+      <div className="total-responses">
+        <Icon name="usersDark" size={21} />
+        <p>Total Responses</p>
+        <span className="responses-tag">1 248</span>
+      </div>
+      <div className="stats">
+        <div className="stats-item">
+          <div className="stats-label">
+            <span className="tag">A</span>
+            <p>Be Superman</p> {/* Answer A */}
+            <p className="percentage">40.8%</p> {/* Prosent */}
+            <p className="responses">(403)</p> {/* Total responses A */}
+          </div>
+          <div className="diagram"></div>
+        </div>
+        <div className="stats-item">
+          <div className="stats-label">
+            <span className="tag">B</span>
+            <p>Be Batman</p> {/* Answer B */}
+            <p className="percentage">59.3%</p> {/* Prosent */}
+            <p className="responses">(584)</p> {/* Total responses A */}
+          </div>
+          <div className="diagram"></div>
+        </div>
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ function Stats() {
       <p className="ingress">A list of all your published rapid questions and their results.</p>
       <StatsWidgetDesktop />
       <StatsWidgetMobile />
+      <StatsWidgetMobile />
     </div>
   );
 }

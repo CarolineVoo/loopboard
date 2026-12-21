@@ -36,7 +36,7 @@ function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
           <div className="stats-content">
             <span className="tag tag-a">A</span>
             <div className="stats-item">
-              <div className="stats-header">
+              <div className="stats-label">
                 <p>403 responses</p> {/* Total responses A */}
                 <p>40.8%</p> {/* Prosent */}
               </div>
@@ -46,7 +46,7 @@ function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
           <div className="stats-content">
             <span className="tag tag-b">B</span>
             <div className="stats-item">
-              <div className="stats-header">
+              <div className="stats-label">
                 <p>584 responses</p> {/* Total responses */}
                 <p>59.3%</p> {/* Prosent */}
               </div>
