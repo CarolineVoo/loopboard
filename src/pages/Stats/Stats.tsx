@@ -1,5 +1,6 @@
 import PageHeader from "../../components/common/PageHeader/PageHeader";
 import StatsWidgetDesktop from "../../components/stats-widget/StatsWidgetDesktop";
+import StatsWidgetMobile from "../../components/stats-widget/StatsWidgetMobile";
 import "./Stats.css";
 
 function Stats() {
@@ -13,8 +14,7 @@ function Stats() {
       <h2>Question History</h2>
       <p className="ingress">A list of all your published rapid questions and their results.</p>
       <StatsWidgetDesktop />
-      <StatsWidgetDesktop />
-      <StatsWidgetDesktop />
+      <StatsWidgetMobile />
     </div>
   );
 }

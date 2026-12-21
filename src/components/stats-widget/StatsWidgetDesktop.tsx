@@ -64,7 +64,7 @@ function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
         </div>
 
         <div className="delete">
-          <button>Delete</button>
+          <button><Icon name="deleteDark" size={18} /></button>
         </div>
       </div>
     </div>

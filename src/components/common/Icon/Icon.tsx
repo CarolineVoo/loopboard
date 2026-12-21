@@ -17,6 +17,7 @@ import CrossDarkIcon from "../../../assets/icons/cross--dark.svg?react";
 import SaveLightIcon from "../../../assets/icons/save--light.svg?react";
 import DateDarkIcon from "../../../assets/icons/date--dark.svg?react";
 import TimeDarkIcon from "../../../assets/icons/time--dark.svg?react";
+import DeleteDarkIcon from "../../../assets/icons/delete--dark.svg?react";
 
 const icons = {
   home: HomeIcon,
@@ -37,7 +38,8 @@ const icons = {
   crossDark: CrossDarkIcon,
   saveLight: SaveLightIcon,
   dateDark: DateDarkIcon,
-  timeDark: TimeDarkIcon
+  timeDark: TimeDarkIcon,
+  deleteDark: DeleteDarkIcon
 }
 
 export type IconName = keyof typeof icons;
