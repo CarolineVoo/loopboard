@@ -1,0 +1,67 @@
+.radio-card {
+  display: flex;
+  gap: var(--spacing-md);
+  background-color: var(--card-background);
+  border: var(--border-width-sm) solid var(--border);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  flex: 1;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .content {}
+
+  .icon {
+    min-width: 32px;
+  }
+
+  .title {
+    font-weight: bold;
+    font-size: var(--font-xregular);
+  }
+
+  .description {
+    font-size: var(--font-xsmall);
+    color: var(--text-secondary);
+  }
+
+  .indicator {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      transform: scale(0);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  input:checked~.indicator {
+    border-color: var(--primary);
+
+    &::after {
+      transform: scale(1);
+    }
+  }
+
+  &:has(input:checked) {
+    background-color: var(--inverted-background);
+    /* border-color: var(--primary); */
+  }
+}

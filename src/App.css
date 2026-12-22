@@ -2,7 +2,6 @@
   background-color: var(--background);
   font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", "Oxygen Sans", Ubuntu, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
   color: var(--text-primary);
-  margin-bottom: var(--spacing-xl);
 }
 
 .wrapper {
@@ -16,6 +15,7 @@
   max-width: 1200px;
   padding: 0 var(--spacing-xl);
   margin: 0 auto;
+  margin-bottom: var(--spacing-xl);
 
   @media (max-width: 767px) {
     padding: 0 var(--spacing-md);

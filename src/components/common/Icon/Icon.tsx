@@ -6,11 +6,13 @@ import IconDelete from "../../../assets/icons/delete.svg?react";
 import IconDesktop from "../../../assets/icons/desktop.svg?react";
 import IconEye from "../../../assets/icons/eye.svg?react";
 import IconFile from "../../../assets/icons/file.svg?react";
+import IconFinger from "../../../assets/icons/finger.svg?react";
 import IconHome from "../../../assets/icons/home.svg?react";
 import IconImage from "../../../assets/icons/image.svg?react";
 import IconImageMountain from "../../../assets/icons/image-mountain.svg?react";
 import IconLoop from "../../../assets/icons/loop.svg?react";
 import IconNav from "../../../assets/icons/nav.svg?react";
+import IconPlay from "../../../assets/icons/play.svg?react";
 import IconQuestion from "../../../assets/icons/question.svg?react";
 import IconSave from "../../../assets/icons/save.svg?react";
 import IconSettings from "../../../assets/icons/settings.svg?react";
@@ -28,11 +30,13 @@ const icons = {
   desktop: IconDesktop,
   eye: IconEye,
   file: IconFile,
+  finger: IconFinger,
   home: IconHome,
   image: IconImage,
   imageMountain: IconImageMountain,
   loop: IconLoop,
   nav: IconNav,
+  play: IconPlay,
   question: IconQuestion,
   save: IconSave,
   settings: IconSettings,

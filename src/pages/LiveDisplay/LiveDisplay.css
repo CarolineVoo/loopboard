@@ -128,10 +128,23 @@
     border-radius: var(--border-radius-sm);
   }
 
+  .modes {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top:  var(--spacing-md);
+
+    .icon-finger {
+        width: 40px;
+        height: 40px;
+        margin-left: calc(0px - var(--spacing-xxs));
+    }
+  }
+
   @media (max-width: 1150px) {
 
     .section-remote,
-    .remotes {
+    .remotes,
+    .modes {
       flex-direction: column;
     }
 

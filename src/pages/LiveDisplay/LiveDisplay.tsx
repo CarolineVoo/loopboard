@@ -2,6 +2,7 @@ import "./LiveDisplay.css";
 import PageHeader from "../../components/common/PageHeader/PageHeader";
 import Icon from "../../components/common/Icon/Icon";
 import Button from "../../components/common/Button/Button";
+import RadioCard from "../../components/common/RadioCard/RadioCard";
 
 function LiveDisplay() {
   return (
@@ -85,6 +86,27 @@ function LiveDisplay() {
             <h2>Slide Mode</h2>
             <p className="ingress">Choose how the slides should switch.</p>
           </div>
+        </div>
+        <div className="modes">
+          <RadioCard
+            name="mode"
+            icon="finger"
+            iconClassName="icon-finger"
+            title="Manual"
+            description="Switch slides yourself (remote control or above)."
+          />
+          <RadioCard
+            name="mode"
+            icon="play"
+            title="Auto Slide"
+            description="Automatically switch beetween image and question."
+          />
+          <RadioCard
+            name="mode"
+            icon="date"
+            title="Schedule"
+            description="Set specific times for each slides."
+          />
         </div>
       </div>
     </div>
