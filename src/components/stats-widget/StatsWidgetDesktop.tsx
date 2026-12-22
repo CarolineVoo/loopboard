@@ -20,11 +20,11 @@ function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
           </div>
           <div className="date-time">
             <div className="date">
-              <Icon name="dateDark" size={16} />
+              <Icon name="date" color="muted" size={16} />
               <p>Dec 16, 2026</p> {/* Date  */}
             </div>
             <div className="time">
-              <Icon name="timeDark" size={16} />
+              <Icon name="time" color="muted" size={16} />
               <p>19:07</p> {/* Time  */}
             </div>
           </div>
@@ -64,7 +64,7 @@ function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
         </div>
 
         <div className="delete">
-          <button><Icon name="deleteDark" size={18} /></button>
+          <button><Icon name="delete" color="muted" size={18} /></button>
         </div>
       </div>
     </div>

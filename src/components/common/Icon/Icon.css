@@ -1,0 +1,4 @@
+.icon-color-primary { color: var(--primary); }
+.icon-color-muted { color: var(--text-secondary); }
+.icon-color-inverse { color: var(--text-primary); }
+.icon-color-inherit { color: inherit; }

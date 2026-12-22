@@ -88,13 +88,13 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
 
       {image && (
         <div className="upload-item">
-          <Icon name="fileDark" size={24} />
+          <Icon name="file" color="muted" size={24} />
           <div>
             <p>{fileInfo?.name}</p>
             <p className="byte">{fileInfo && formatFileSize(fileInfo.size)}</p>
           </div>
           <button className="btn-remove" onClick={() => setImage(null)}>
-              <Icon name="crossDark" size={12} />
+              <Icon name="cross" color="muted" size={12} />
           </button>
           {/* <img src={image} alt="Preview" /> */}
         </div>

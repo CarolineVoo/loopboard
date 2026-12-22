@@ -78,7 +78,7 @@ function Settings() {
           </div>
         </div>
 
-        <Button onClick={saveSettings} icon="saveLight">
+        <Button onClick={saveSettings} icon="save">
           Save
         </Button>
       </div>

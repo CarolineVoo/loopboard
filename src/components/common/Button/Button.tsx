@@ -27,7 +27,7 @@ function Button({
       disabled={disabled}
       className={`btn btn-${variant} ${className}`}
     >
-      {icon && <Icon name={icon} size={16}/>}
+      {icon && <Icon name={icon} size={16} color="inherit" />}
       {children}
     </button>
   );

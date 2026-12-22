@@ -12,23 +12,23 @@ function StatsWidgetMobile({}: StatsWidgetMobileProps) {
           <h3>Would you rather?</h3> {/* Title  */}
           <div className="date-time">
             <div className="date">
-              <Icon name="dateDark" size={16} />
+              <Icon name="date" color="muted" size={16} />
               <p>Dec 16, 2026</p> {/* Date  */}
             </div>
             <div className="time">
-              <Icon name="timeDark" size={16} />
+              <Icon name="time" color="muted" size={16} />
               <p>19:07</p> {/* Time  */}
             </div>
           </div>
         </div>
         <div className="delete">
           <button>
-            <Icon name="deleteDark" size={16} />
+            <Icon name="delete" color="muted" size={16} />
           </button>
         </div>
       </div>
       <div className="total-responses">
-        <Icon name="usersDark" size={21} />
+        <Icon name="users" color="muted" size={21} />
         <p>Total Responses</p>
         <span className="responses-tag">1 248</span>
       </div>

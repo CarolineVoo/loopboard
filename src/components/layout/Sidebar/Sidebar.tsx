@@ -24,7 +24,7 @@ function Sidebar({ isOpen, onClose }: SideBarProps) {
         >
           {({ isActive }) => (
             <>
-              <Icon name={isActive ? "desktopLight" : "desktopDark"} />
+              <Icon name="desktop" color={isActive ? "inverse" : "muted"} />
               <span>Live Display</span>
             </>
           )}
@@ -32,7 +32,7 @@ function Sidebar({ isOpen, onClose }: SideBarProps) {
         <NavLink to="/settings" onClick={onClose} className="sidebar-link">
           {({ isActive }) => (
             <>
-              <Icon name={isActive ? "settingsLight" : "settingsDark"} />
+              <Icon name="settings" color={isActive ? "inverse" : "muted"} />
               <span>Settings</span>
             </>
           )}
@@ -40,7 +40,7 @@ function Sidebar({ isOpen, onClose }: SideBarProps) {
         <NavLink to="/stats" onClick={onClose} className="sidebar-link">
           {({ isActive }) => (
             <>
-              <Icon name={isActive ? "statsLight" : "statsDark"} />
+              <Icon name="stats" color={isActive ? "inverse" : "muted"} />
               <span>Stats</span>
             </>
           )}
