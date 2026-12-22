@@ -3,7 +3,7 @@ import "./PageHeader.css";
 
 interface PageHeaderProps {
   title: string;
-  iconType: "home" | "settings" | "stats";
+  iconType: "desktop" | "settings" | "stats";
   ingress?: string;
 }
 
