@@ -2,12 +2,17 @@
   /* Colors */
   --background: #0B0B12;
   --card-background: #151520;
+  --inverted-background: #1E1E2D;
   --primary: #7136C8;
   --secondary: #A78BFA;
   --primary-subtle:#3A2062;
   --accent: #8B5CF6;
+  --success: #162F21;
+
   --border: #29293A;
   --border--light: #A5A3BD;
+  --border--success: #22C55E;
+  
   --text-primary: #F5F3FF;
   --text-secondary: #A5A3BD;
 
