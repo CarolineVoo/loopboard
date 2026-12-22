@@ -1,8 +1,8 @@
 import { useState } from "react";
 import ConfirmModal from "../../components/common/ConfirmModal/ConfirmModal";
 import PageHeader from "../../components/common/PageHeader/PageHeader";
-import StatsWidgetDesktop from "../../components/stats-widget/StatsWidgetDesktop";
-import StatsWidgetMobile from "../../components/stats-widget/StatsWidgetMobile";
+import StatsWidgetDesktop from "../../components/StatsWidget/StatsWidgetDesktop";
+import StatsWidgetMobile from "../../components/StatsWidget/StatsWidgetMobile";
 import "./Stats.css";
 
 function Stats() {
