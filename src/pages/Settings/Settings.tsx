@@ -5,6 +5,7 @@ import PageHeader from "../../components/common/PageHeader/PageHeader";
 import Icon from "../../components/common/Icon/Icon";
 import Button from "../../components/common/Button/Button";
 import Input from "../../components/common/Input/Input";
+import Loading from "../../components/common/Loading/Loading";
 
 function Settings() {
   const [image, setImage] = useState<File | null>();
@@ -82,6 +83,7 @@ function Settings() {
           Save
         </Button>
       </div>
+      <Loading isLoading={false}/>
     </>
   );
 }
