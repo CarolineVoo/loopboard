@@ -11,6 +11,8 @@ function LiveDisplay() {
         title="Live Display"
         iconType="desktop"
         ingress="Controls what's shown on the big screen and manage slide behavior remotely."
+        buttonText="Full screen mode"
+        buttonIcon="fullMode"
       />
 
       <div className="section-live">

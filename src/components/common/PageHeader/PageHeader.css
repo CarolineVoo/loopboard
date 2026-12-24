@@ -23,15 +23,33 @@
       margin-right: var(--spacing-lg);
     }
 
-   
+    .btn-page-header {
+      gap: var(--spacing-xs);
+      margin: auto 0 0 auto;
+      height: 40px;
+    }
+
+
     @media screen and (max-width: 768px) {
+      flex-wrap: wrap;
+
+      .title {
+        flex: 1;
+      }
+
       .icon {
         margin-right: var(--spacing-md);
+        flex: 0 0 auto;
       }
-      
+
       .icon svg {
         width: 30px;
         height: 30px;
+      }
+
+      .btn-page-header {
+        flex: 0 0 100%;
+        margin-top: var(--spacing-lg)
       }
     }
   }

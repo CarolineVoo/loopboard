@@ -7,6 +7,7 @@ import IconDesktop from "../../../assets/icons/desktop.svg?react";
 import IconEye from "../../../assets/icons/eye.svg?react";
 import IconFile from "../../../assets/icons/file.svg?react";
 import IconFinger from "../../../assets/icons/finger.svg?react";
+import IconFullMode from "../../../assets/icons/full-mode.svg?react";
 import IconHome from "../../../assets/icons/home.svg?react";
 import IconImage from "../../../assets/icons/image.svg?react";
 import IconImageMountain from "../../../assets/icons/image-mountain.svg?react";
@@ -31,6 +32,7 @@ const icons = {
   eye: IconEye,
   file: IconFile,
   finger: IconFinger,
+  fullMode: IconFullMode,
   home: IconHome,
   image: IconImage,
   imageMountain: IconImageMountain,
