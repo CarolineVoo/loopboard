@@ -1,12 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ConfirmModal from "../../components/common/ConfirmModal/ConfirmModal";
 import PageHeader from "../../components/common/PageHeader/PageHeader";
 import StatsWidgetDesktop from "../../components/StatsWidget/StatsWidgetDesktop";
 import StatsWidgetMobile from "../../components/StatsWidget/StatsWidgetMobile";
 import "./Stats.css";
+import type { RapidQuestion } from "../../interfaces/rapidQuestion";
+import { getRapidQuestions } from "../../services/rapidQuestionService";
+import Loading from "../../components/common/Loading/Loading";
 
 function Stats() {
   const [openModal, setOpenModal] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const [rapidQuestions, setRapidQuestions] = useState<RapidQuestion[]>([]);
+
+  useEffect(() => {
+    const fetchRapidQuestions = async () => {
+      try {
+        const data = await getRapidQuestions();
+        setRapidQuestions(data);
+        console.log(data);
+      } catch (error) {
+        console.error("Failed to fetch rapid questions:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchRapidQuestions();
+  }, []);
+
   return (
     <div className="stats">
       <PageHeader
@@ -18,10 +41,17 @@ function Stats() {
       <p className="ingress">
         A list of all your published rapid questions and their results.
       </p>
-      <StatsWidgetDesktop />
-      <StatsWidgetMobile />
-      <StatsWidgetMobile />
-      
+      {rapidQuestions?.length ? (
+        rapidQuestions.map((item) => (
+          <>
+            <StatsWidgetDesktop />
+            <StatsWidgetMobile />
+          </>
+        ))
+      ) : (
+        <></>
+      )}
+
       <ConfirmModal
         onCancel={() => setOpenModal(false)}
         onConfirm={() => setOpenModal(true)}
@@ -37,6 +67,7 @@ function Stats() {
         <br />
         <p>This action cannot be undone.</p>
       </ConfirmModal>
+      <Loading isLoading={isLoading} />
     </div>
   );
 }

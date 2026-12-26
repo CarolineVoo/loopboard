@@ -6,18 +6,38 @@ import Icon from "../../components/common/Icon/Icon";
 import Button from "../../components/common/Button/Button";
 import Input from "../../components/common/Input/Input";
 import Loading from "../../components/common/Loading/Loading";
+import { saveSettings } from "../../services/settingsServices";
+import { fileToBase64 } from "../../utils/fileToBase64";
 
 function Settings() {
   const [image, setImage] = useState<File | null>();
   const [question, setQuestion] = useState<string>("");
   const [answerA, setAnswerA] = useState<string>("");
   const [answerB, setAnswerB] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const saveSettings = () => {
-    console.log(image);
-    console.log(question);
-    console.log(answerA);
-    console.log(answerB);
+  const handleSettings = async () => {
+    setIsLoading(true);
+
+    const rapidQuestion = {
+      question: question,
+      optionA: answerA,
+      optionB: answerB,
+    };
+
+    const hasRapidQuestion =
+      question.trim() && answerA.trim() && answerB.trim();
+
+    try {
+      await saveSettings({
+        image: image ? await fileToBase64(image) : undefined,
+        rapidQuestion: hasRapidQuestion ? rapidQuestion : undefined,
+      });
+      setIsLoading(false);
+    } catch (error) {
+      console.error("Failed to save settings:", error);
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -79,11 +99,11 @@ function Settings() {
           </div>
         </div>
 
-        <Button onClick={saveSettings} icon="save">
+        <Button onClick={handleSettings} icon="save">
           Save
         </Button>
       </div>
-      <Loading isLoading={false}/>
+      <Loading isLoading={isLoading} />
     </>
   );
 }
