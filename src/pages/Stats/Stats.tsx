@@ -5,21 +5,23 @@ import StatsWidgetDesktop from "../../components/StatsWidget/StatsWidgetDesktop"
 import StatsWidgetMobile from "../../components/StatsWidget/StatsWidgetMobile";
 import "./Stats.css";
 import type { RapidQuestion } from "../../interfaces/rapidQuestion";
-import { getRapidQuestions } from "../../services/rapidQuestionService";
+import {
+  deleteRapidQuestion,
+  getRapidQuestions,
+} from "../../services/rapidQuestionService";
 import Loading from "../../components/common/Loading/Loading";
 
 function Stats() {
-  const [openModal, setOpenModal] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const [rapidQuestions, setRapidQuestions] = useState<RapidQuestion[]>([]);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchRapidQuestions = async () => {
       try {
         const data = await getRapidQuestions();
         setRapidQuestions(data);
-        console.log(data);
       } catch (error) {
         console.error("Failed to fetch rapid questions:", error);
       } finally {
@@ -29,6 +31,23 @@ function Stats() {
 
     fetchRapidQuestions();
   }, []);
+
+  async function handleDelete(id: string | null) {
+    if (!id) {
+      return;
+    }
+    setIsLoading(true);
+
+    try {
+      await deleteRapidQuestion(id);
+      setRapidQuestions((prev) => prev.filter((item) => item.id != id));
+    } catch (error) {
+      console.error("Failed to delete rapid question:", error);
+    } finally {
+      setPendingDeleteId(null);
+      setIsLoading(false);
+    }
+  }
 
   return (
     <div className="stats">
@@ -43,19 +62,22 @@ function Stats() {
       </p>
       {rapidQuestions?.length ? (
         rapidQuestions.map((item) => (
-          <>
-            <StatsWidgetDesktop />
-            <StatsWidgetMobile />
-          </>
+          <div key={item.id}>
+            <StatsWidgetDesktop
+              question={item}
+              onDelete={() => setPendingDeleteId(item.id)}
+            />
+            <StatsWidgetMobile question={item} />
+          </div>
         ))
       ) : (
         <></>
       )}
 
       <ConfirmModal
-        onCancel={() => setOpenModal(false)}
-        onConfirm={() => setOpenModal(true)}
-        isOpen={openModal}
+        isOpen={pendingDeleteId !== null}
+        onConfirm={() => handleDelete(pendingDeleteId)}
+        onCancel={() => setPendingDeleteId(null)}
         title="Delete history?"
         confirmLabel="Confirm"
         cancelLabel="Cancel"

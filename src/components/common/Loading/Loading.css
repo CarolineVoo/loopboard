@@ -1,6 +1,6 @@
 .loading {
     position: fixed;
-    z-index: 2;
+    z-index: 6;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -19,7 +19,7 @@
         border: 10px solid var(--primary);
         border-top-color: var(--secondary);
         border-radius: 50%;
-        z-index: 1;
+        z-index: 7;
         animation: spin 0.9s linear infinite;
     }
 }

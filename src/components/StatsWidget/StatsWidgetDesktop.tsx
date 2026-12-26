@@ -1,70 +1,139 @@
 import "./StatsWidget.css";
 import Icon from "../common/Icon/Icon";
+import type { RapidQuestion } from "../../interfaces/rapidQuestion";
+import { getFormattedDate, getFormattedTime, getPercentage } from "../../utils/stats";
 
-interface StatsWidgetDesktopProps {}
+interface StatsWidgetDesktopProps {
+  question: RapidQuestion;
+  onDelete: () => void;
+}
 
-function StatsWidgetDesktop({}: StatsWidgetDesktopProps) {
+function StatsWidgetDesktop({ question, onDelete }: StatsWidgetDesktopProps) {
+  const formattedDate = getFormattedDate(question.createdAt);
+  const formattedTime = getFormattedTime(question.createdAt);
+
+  const numberOfTotal: number = question.votesA + question.votesB;
+
+  const getPieChartPercentage = (): number => {
+    let totalVotes = 0;
+
+    if (numberOfTotal <= 0) {
+      return totalVotes;
+    }
+
+    if (question.votesA > question.votesB) {
+      totalVotes = question.votesA;
+    } else if (question.votesA < question.votesB) {
+      totalVotes = question.votesB;
+    } else {
+      totalVotes = question.votesA ?? question.votesB;
+    }
+
+    return getPercentage(totalVotes, question);
+  };
+
+  const getMostAnswerLetter = (): string => {
+    let answerLetter = "-";
+
+    if (numberOfTotal <= 0) {
+      return answerLetter;
+    }
+
+    if (question.votesA > question.votesB) {
+      answerLetter = "A";
+    } else if (question.votesA < question.votesB) {
+      answerLetter = "B";
+    } else {
+      answerLetter = "A & B";
+    }
+
+    return answerLetter;
+  };
+
   return (
     <div className="stats-widget stats-widget-desktop">
       <div className="content">
         <Icon name="question" size={36} />
         <div className="question">
-          <h3>Would you rather?</h3> {/* Title  */}
+          <h3>{question.question}</h3>
           <div className="answer">
             <span className="tag tag-a">A</span>
-            <p>Be Superman</p> {/* Answer A  */}
+            <p>{question.optionA}</p>
           </div>
           <div className="answer">
             <span className="tag tag-b">B</span>
-            <p>Be Batman</p> {/* Answer B  */}
+            <p>{question.optionB}</p>
           </div>
           <div className="date-time">
             <div className="date">
               <Icon name="date" color="muted" size={16} />
-              <p>Dec 16, 2026</p> {/* Date  */}
+              <p>{formattedDate}</p>
             </div>
             <div className="time">
               <Icon name="time" color="muted" size={16} />
-              <p>19:07</p> {/* Time  */}
+              <p>{formattedTime}</p>
             </div>
           </div>
         </div>
 
         <div className="stats">
           <p className="header-small">Total responses</p>
-          <p className="total-responses">1 290</p> {/* Total responses */}
+          <p className="total-responses">{numberOfTotal}</p>
           <div className="stats-content">
             <span className="tag tag-a">A</span>
             <div className="stats-item">
               <div className="stats-label">
-                <p>403 responses</p> {/* Total responses A */}
-                <p>40.8%</p> {/* Prosent */}
+                <p>{question.votesA} responses</p>
+                <p>{getPercentage(question.votesA, question)}%</p>
               </div>
-              <div className="diagram"></div>
+              <div
+                className="diagram"
+                style={
+                  {
+                    "--percentage": `${getPercentage(question.votesA, question)}%`,
+                  } as React.CSSProperties
+                }
+              ></div>
             </div>
           </div>
           <div className="stats-content">
             <span className="tag tag-b">B</span>
             <div className="stats-item">
               <div className="stats-label">
-                <p>584 responses</p> {/* Total responses */}
-                <p>59.3%</p> {/* Prosent */}
+                <p>{question.votesB} responses</p>
+                <p>{getPercentage(question.votesB, question)}%</p>
               </div>
-              <div className="diagram diagram-b"></div>
+              <div
+                className="diagram diagram-b"
+                style={
+                  {
+                    "--percentage": `${getPercentage(question.votesB, question)}%`,
+                  } as React.CSSProperties
+                }
+              ></div>
             </div>
           </div>
         </div>
 
         <div className="chart">
           <div className="chart-text">
-            <p>59.3%</p> {/* percentage*/}
-            <p>B</p> {/* Most total Answer */}
+            <p>{getPieChartPercentage()}%</p>
+            <p>{getMostAnswerLetter()}</p>
           </div>
-          <div className="pie-chart"></div>
+          <div
+            className={`pie-chart ${numberOfTotal <= 0 && "invalid"}`}
+            style={
+              {
+                "--percentage": `${getPercentage(question.votesA, question)}%`,
+              } as React.CSSProperties
+            }
+          ></div>
         </div>
 
         <div className="delete">
-          <button><Icon name="delete" color="muted" size={18} /></button>
+          <button onClick={onDelete}>
+            <Icon name="delete" color="muted" size={18} />
+          </button>
         </div>
       </div>
     </div>

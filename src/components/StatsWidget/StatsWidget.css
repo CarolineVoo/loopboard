@@ -126,7 +126,7 @@
           position: absolute;
           top: 0;
           left: 0;
-          width: 20%;
+          width: var(--percentage, 0%);
           height: 100%;
           background-color: var(--primary);
           border-radius: 100px;
@@ -174,7 +174,8 @@
       position: relative;
       display: grid;
       place-items: center;
-      background: conic-gradient(var(--primary) 40%, var(--secondary) 0);
+      background: conic-gradient(var(--primary) var(--percentage, 0%),
+          var(--secondary) 0);
 
       &::before {
         content: "";
@@ -295,7 +296,7 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: 20%;
+        width: var(--percentage, 0%);
         height: 100%;
         background-color: var(--primary);
         border-radius: 100px;
