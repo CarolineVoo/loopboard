@@ -24,23 +24,19 @@ function DisplayControl() {
             <Icon name="image" size={36} />
             <div className="content">
               <h2>Image Slide</h2>
-              <p className="ingress">The uploaded image from Settings</p>
+              <p className="ingress">The uploaded image from Content.</p>
             </div>
           </div>
           <div className="illustration">
             <Icon name="imageMountain" size={140} />
           </div>
-          <Button variant="secondary" className="btn-preview">
-            <Icon name="eye" color="inverse" size={18} />
-            Preview
-          </Button>
         </div>
         <div className="live-content">
           <div className="header">
             <Icon name="question" size={36} />
             <div className="content">
               <h2>Rapid Question</h2>
-              <p className="ingress">The current question from Settings.</p>
+              <p className="ingress">The current question from Content.</p>
             </div>
           </div>
           <div className="illustration">
@@ -48,10 +44,6 @@ function DisplayControl() {
             <div className="question-dummy"></div>
             <div className="question-dummy"></div>
           </div>
-          <Button variant="secondary" className="btn-preview">
-            <Icon name="eye" color="inverse" size={18} />
-            Preview
-          </Button>
         </div>
       </div>
 

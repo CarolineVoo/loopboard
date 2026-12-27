@@ -2,21 +2,21 @@ import { collection, doc, serverTimestamp, writeBatch } from "firebase/firestore
 import type { RapidQuestionInput } from "../interfaces/rapidQuestion";
 import { db } from "../firebase/firebase";
 
-interface SettingsInput {
+interface ContentInput {
     image?: string;
     rapidQuestion?: RapidQuestionInput;
 }
 
-export async function saveSettings(data: SettingsInput) {
+export async function saveContent(data: ContentInput) {
     const batch = writeBatch(db);
-    const settingsRef = doc(db, "settings", "current");
+    const contentRef = doc(db, "content", "current");
 
-    const settingsData: Record<string, unknown> = {
+    const contentData: Record<string, unknown> = {
         updatedAt: serverTimestamp(),
     };
 
     if (data.image) {
-        settingsData.image = data.image;
+        contentData.image = data.image;
     }
 
     if (data.rapidQuestion) {
@@ -29,9 +29,9 @@ export async function saveSettings(data: SettingsInput) {
             createdAt: serverTimestamp(),
         });
 
-        settingsData.activeQuestionId = questionRef.id;
+        contentData.activeQuestionId = questionRef.id;
     }
 
-    batch.set(settingsRef, settingsData, { merge: true });
+    batch.set(contentRef, contentData, { merge: true });
     await batch.commit()
 }

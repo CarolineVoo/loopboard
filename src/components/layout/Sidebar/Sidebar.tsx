@@ -43,11 +43,11 @@ function Sidebar({ isOpen, onClose }: SideBarProps) {
             </>
           )}
         </NavLink>
-        <NavLink to="/settings" onClick={onClose} className="sidebar-link">
+        <NavLink to="/content" onClick={onClose} className="sidebar-link">
           {({ isActive }) => (
             <>
               <Icon name="settings" color={isActive ? "inverse" : "muted"} />
-              <span>Settings</span>
+              <span>Content</span>
             </>
           )}
         </NavLink>

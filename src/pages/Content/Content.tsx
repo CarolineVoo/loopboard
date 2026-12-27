@@ -1,4 +1,4 @@
-import "./Settings.css";
+import "./Content.css";
 import { useState } from "react";
 import ImageUpload from "../../components/common/ImageUpload/ImageUpload";
 import PageHeader from "../../components/common/PageHeader/PageHeader";
@@ -6,17 +6,17 @@ import Icon from "../../components/common/Icon/Icon";
 import Button from "../../components/common/Button/Button";
 import Input from "../../components/common/Input/Input";
 import Loading from "../../components/common/Loading/Loading";
-import { saveSettings } from "../../services/settingsServices";
+import { saveContent } from "../../services/contentServices";
 import { fileToBase64 } from "../../utils/fileToBase64";
 
-function Settings() {
+function Content() {
   const [image, setImage] = useState<File | null>();
   const [question, setQuestion] = useState<string>("");
   const [answerA, setAnswerA] = useState<string>("");
   const [answerB, setAnswerB] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const handleSettings = async () => {
+  const handleContent = async () => {
     setIsLoading(true);
 
     const rapidQuestion = {
@@ -29,7 +29,7 @@ function Settings() {
       question.trim() && answerA.trim() && answerB.trim();
 
     try {
-      await saveSettings({
+      await saveContent({
         image: image ? await fileToBase64(image) : undefined,
         rapidQuestion: hasRapidQuestion ? rapidQuestion : undefined,
       });
@@ -39,16 +39,16 @@ function Settings() {
       setAnswerA("");
       setAnswerB("");
     } catch (error) {
-      console.error("Failed to save settings:", error);
+      console.error("Failed to save content:", error);
       setIsLoading(false);
     }
   };
 
   return (
     <>
-      <div className="settings">
+      <div className="content">
         <PageHeader
-          title="Settings"
+          title="Content"
           iconType="settings"
           ingress="Upload an image and create a Rapid Question to display on the big screen."
         />
@@ -103,7 +103,7 @@ function Settings() {
           </div>
         </div>
 
-        <Button onClick={handleSettings} icon="save">
+        <Button onClick={handleContent} icon="save">
           Save
         </Button>
       </div>
@@ -112,4 +112,4 @@ function Settings() {
   );
 }
 
-export default Settings;
+export default Content;
