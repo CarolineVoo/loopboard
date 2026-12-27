@@ -2,10 +2,12 @@
   background-color: var(--background);
   font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", "Oxygen Sans", Ubuntu, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
   color: var(--text-primary);
+  height: 100%;
 }
 
 .wrapper {
   display: flex;
+  height: 100%;
 }
 
 .main-content {

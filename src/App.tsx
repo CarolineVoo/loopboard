@@ -8,6 +8,7 @@ import Sidebar from "./components/layout/Sidebar/Sidebar";
 import { useEffect, useState } from "react";
 import image from "./assets/images/meny.jpg";
 import MobileNavigation from "./components/layout/MobileNavigation/MobileNavigation";
+import Home from "./pages/Home/Home";
 
 function App() {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
@@ -42,8 +43,9 @@ function App() {
             />
             <main className="main-content">
               <Routes>
-                <Route path="/" element={<Navigate to="/live-display" />} />
+                <Route path="/" element={<Navigate to="/home" />} />
 
+                 <Route path="/home" element={<Home />} />
                 <Route path="/live-display" element={<LiveDisplay />} />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/stats" element={<Stats />} />

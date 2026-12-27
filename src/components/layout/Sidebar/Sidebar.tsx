@@ -16,6 +16,20 @@ function Sidebar({ isOpen, onClose }: SideBarProps) {
       </div>
       <nav>
         <NavLink
+          to="/home"
+          onClick={onClose}
+          className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <Icon name="home" color={isActive ? "inverse" : "muted"} />
+              <span>Home</span>
+            </>
+          )}
+        </NavLink>
+        <NavLink
           to="/live-display"
           onClick={onClose}
           className={({ isActive }) =>

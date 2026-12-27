@@ -4,7 +4,7 @@ import "./PageHeader.css";
 
 interface PageHeaderProps {
   title: string;
-  iconType: "desktop" | "settings" | "stats";
+  iconType: "home" | "desktop" | "settings" | "stats";
   ingress?: string;
   buttonText?: string;
   buttonIcon?: IconName;

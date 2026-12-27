@@ -3,16 +3,18 @@ import PageHeader from "../../components/common/PageHeader/PageHeader";
 import Icon from "../../components/common/Icon/Icon";
 import Button from "../../components/common/Button/Button";
 import RadioCard from "../../components/common/RadioCard/RadioCard";
+import { useState } from "react";
+import Loading from "../../components/common/Loading/Loading";
 
 function LiveDisplay() {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
   return (
     <div className="live-display">
       <PageHeader
         title="Live Display"
         iconType="desktop"
         ingress="Controls what's shown on the big screen and manage slide behavior remotely."
-        buttonText="Full screen mode"
-        buttonIcon="fullMode"
       />
 
       <div className="section-live">
@@ -111,6 +113,7 @@ function LiveDisplay() {
           />
         </div>
       </div>
+      <Loading isLoading={isLoading} />
     </div>
   );
 }

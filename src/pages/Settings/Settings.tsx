@@ -34,6 +34,10 @@ function Settings() {
         rapidQuestion: hasRapidQuestion ? rapidQuestion : undefined,
       });
       setIsLoading(false);
+      setImage(null);
+      setQuestion("");
+      setAnswerA("");
+      setAnswerB("");
     } catch (error) {
       console.error("Failed to save settings:", error);
       setIsLoading(false);
