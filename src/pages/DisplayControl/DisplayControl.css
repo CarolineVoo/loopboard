@@ -1,4 +1,4 @@
-.live-display {
+.display-control {
   .section-live {
     display: flex;
     margin-top: var(--spacing-lg);

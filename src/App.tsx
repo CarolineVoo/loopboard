@@ -1,7 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./assets/styles/variables.css";
-import LiveDisplay from "./pages/LiveDisplay/LiveDisplay";
+import DisplayControl from "./pages/DisplayControl/DisplayControl";
 import Settings from "./pages/Settings/Settings";
 import Stats from "./pages/Stats/Stats";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
@@ -45,8 +45,8 @@ function App() {
               <Routes>
                 <Route path="/" element={<Navigate to="/home" />} />
 
-                 <Route path="/home" element={<Home />} />
-                <Route path="/live-display" element={<LiveDisplay />} />
+                <Route path="/home" element={<Home />} />
+                <Route path="/display-control" element={<DisplayControl />} />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/stats" element={<Stats />} />
               </Routes>
