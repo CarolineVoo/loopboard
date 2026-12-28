@@ -49,6 +49,6 @@ export async function saveContent(data: ContentInput) {
     contentData.activeQuestionId = questionRef.id;
   }
 
-  batch.set(contentRef, contentData, { merge: true });
+  batch.set(contentRef, contentData);
   await batch.commit();
 }

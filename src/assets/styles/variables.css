@@ -31,7 +31,8 @@
   --spacing-sm: 12px;
   --spacing-md: 16px;
   --spacing: 24px;
-  --spacing-lg: 32px;
+  --spacing-lg: 36px;
+  --spacing-xl: 42px;
 
   /* Border radius */
   --border-radius-xxs: 2px;
@@ -43,6 +44,7 @@
   /* Border width */
   --border-width-sm: 1px;
   --border-width: 2px;
+  --border-width-md: 3px;
 
   --mobile-break-point: 767px;
 }
