@@ -1,6 +1,6 @@
   .page-header {
     display: flex;
-    padding: var(--spacing-lg) 0;
+    padding: var(--spacing) 0;
     border-bottom: var(--border-width-sm) solid var(--border);
 
     p {
@@ -20,7 +20,7 @@
     .icon {
       display: block;
       margin-top: var(--spacing-xxs);
-      margin-right: var(--spacing-lg);
+      margin-right: var(--spacing);
     }
 
     .btn-page-header {
@@ -49,7 +49,7 @@
 
       .btn-page-header {
         flex: 0 0 100%;
-        margin-top: var(--spacing-lg)
+        margin-top: var(--spacing)
       }
     }
   }

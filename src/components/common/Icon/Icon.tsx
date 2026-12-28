@@ -22,6 +22,8 @@ import IconStreaming from "../../../assets/icons/streaming.svg?react";
 import IconTime from "../../../assets/icons/time.svg?react";
 import IconUpload from "../../../assets/icons/upload.svg?react";
 import IconUsers from "../../../assets/icons/users.svg?react";
+import IconArrowRight from "../../../assets/icons/arrow-right.svg?react";
+import IconArrowLeft from "../../../assets/icons/arrow-left.svg?react";
 
 const icons = {
   checkmark: IconCheckmark,
@@ -47,6 +49,8 @@ const icons = {
   time: IconTime,
   upload: IconUpload,
   users: IconUsers,
+  arrowRight: IconArrowRight,
+  arrowLeft: IconArrowLeft
 };
 
 export type IconName = keyof typeof icons;

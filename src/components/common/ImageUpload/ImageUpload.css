@@ -4,7 +4,7 @@
     text-align: center;
     border: var(--border-width) dashed var(--border);
     border-radius: var(--border-radius-sm);
-    padding: var(--spacing-lg);
+    padding: var(--spacing);
     width: 100%;
     cursor: pointer;
     margin-bottom: var(--spacing-sm);

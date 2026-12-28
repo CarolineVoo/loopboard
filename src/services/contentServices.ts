@@ -1,37 +1,54 @@
-import { collection, doc, serverTimestamp, writeBatch } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDoc,
+  serverTimestamp,
+  writeBatch,
+} from "firebase/firestore";
 import type { RapidQuestionInput } from "../interfaces/rapidQuestion";
 import { db } from "../firebase/firebase";
 
 interface ContentInput {
-    image?: string;
-    rapidQuestion?: RapidQuestionInput;
+  image?: string;
+  rapidQuestion?: RapidQuestionInput;
+}
+
+export async function getContent() {
+  const contentRef = doc(db, "content", "current");
+  const snapshot = await getDoc(contentRef);
+
+  if (!snapshot.exists()) {
+    return null;
+  }
+
+  return snapshot.data();
 }
 
 export async function saveContent(data: ContentInput) {
-    const batch = writeBatch(db);
-    const contentRef = doc(db, "content", "current");
+  const batch = writeBatch(db);
+  const contentRef = doc(db, "content", "current");
 
-    const contentData: Record<string, unknown> = {
-        updatedAt: serverTimestamp(),
-    };
+  const contentData: Record<string, unknown> = {
+    updatedAt: serverTimestamp(),
+  };
 
-    if (data.image) {
-        contentData.image = data.image;
-    }
+  if (data.image) {
+    contentData.image = data.image;
+  }
 
-    if (data.rapidQuestion) {
-        const questionRef = doc(collection(db, "rapidQuestions"));
+  if (data.rapidQuestion) {
+    const questionRef = doc(collection(db, "rapidQuestions"));
 
-        batch.set(questionRef, {
-            ...data.rapidQuestion,
-            votesA: 0,
-            votesB: 0,
-            createdAt: serverTimestamp(),
-        });
+    batch.set(questionRef, {
+      ...data.rapidQuestion,
+      votesA: 0,
+      votesB: 0,
+      createdAt: serverTimestamp(),
+    });
 
-        contentData.activeQuestionId = questionRef.id;
-    }
+    contentData.activeQuestionId = questionRef.id;
+  }
 
-    batch.set(contentRef, contentData, { merge: true });
-    await batch.commit()
+  batch.set(contentRef, contentData, { merge: true });
+  await batch.commit();
 }

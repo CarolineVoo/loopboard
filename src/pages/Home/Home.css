@@ -1,0 +1,26 @@
+.home {
+  .section {
+    padding: var(--spacing);
+    background-color: var(--card-background);
+    margin: var(--spacing) 0;
+    border: var(--border-width-sm) solid var(--border);
+    border-radius: var(--border-radius-md);
+  }
+
+  .header {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+
+    .title {
+      font-size: var(--font-xregular);
+      margin-bottom: var(--spacing-xxs);
+      font-weight: bold;
+    }
+
+    .ingress {
+      font-size: var(--font-xsmall);
+      color: var(--text-secondary);
+    }
+  }
+}

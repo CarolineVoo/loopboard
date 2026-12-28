@@ -21,7 +21,7 @@
     max-width: 450px;
     height: auto;
     margin: 0 var(--spacing-md);
-    padding: var(--spacing-lg);
+    padding: var(--spacing);
     background-color: var(--card-background);
     border: var(--border-width-sm) solid var(--border);
     border-radius: var(--border-radius-md);
@@ -29,7 +29,7 @@
 
   .content {
     color: var(--text-secondary);
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing);
   }
 
   .footer {

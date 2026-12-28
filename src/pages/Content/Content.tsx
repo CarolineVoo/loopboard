@@ -33,14 +33,15 @@ function Content() {
         image: image ? await fileToBase64(image) : undefined,
         rapidQuestion: hasRapidQuestion ? rapidQuestion : undefined,
       });
+    } catch (error) {
+      console.error("Failed to save content:", error);
+    } finally {
       setIsLoading(false);
+
       setImage(null);
       setQuestion("");
       setAnswerA("");
       setAnswerB("");
-    } catch (error) {
-      console.error("Failed to save content:", error);
-      setIsLoading(false);
     }
   };
 
