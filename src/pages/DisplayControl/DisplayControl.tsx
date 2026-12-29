@@ -3,11 +3,42 @@ import PageHeader from "../../components/common/PageHeader/PageHeader";
 import Icon from "../../components/common/Icon/Icon";
 import Button from "../../components/common/Button/Button";
 import RadioCard from "../../components/common/RadioCard/RadioCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Loading from "../../components/common/Loading/Loading";
+import { setActiveSlide, subscribeToDisplay } from "../../services/displayServices";
+import type { SlideType } from "../DisplayMode/DisplayMode";
 
 function DisplayControl() {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [activeSlide, setActiveSlideState] = useState<SlideType | null>(null);
+
+  useEffect(() => {
+    const fetchDisplay = () => {
+      try {
+        subscribeToDisplay((slide) => {
+          setActiveSlideState(slide);
+        });
+      } catch (error) {
+        console.error("Failed to fetch display slides:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchDisplay();
+  }, []);
+
+  useEffect(() => {
+    const handleActiveSlide = async () => {
+      try {
+        await setActiveSlide(activeSlide);
+      } catch (error) {
+        console.error("Failed to change slide:", error);
+      }
+    };
+
+    handleActiveSlide();
+  }, [activeSlide]);
 
   return (
     <div className="display-control">
@@ -18,9 +49,11 @@ function DisplayControl() {
       />
 
       <div className="section-live">
-        <div className="live-content active">
+        <div
+          className={`live-content ${activeSlide === "image" ? "active" : ""}`}
+        >
           <div className="header">
-            <div className="live-tag">LIVE</div>
+            {activeSlide === "image" && <div className="live-tag">LIVE</div>}
             <Icon name="image" size={36} />
             <div className="content">
               <h2>Image Slide</h2>
@@ -31,8 +64,13 @@ function DisplayControl() {
             <Icon name="imageMountain" size={140} />
           </div>
         </div>
-        <div className="live-content">
+        <div
+          className={`live-content ${activeSlide === "rapidQuestion" ? "active" : ""}`}
+        >
           <div className="header">
+            {activeSlide === "rapidQuestion" && (
+              <div className="live-tag">LIVE</div>
+            )}
             <Icon name="question" size={36} />
             <div className="content">
               <h2>Rapid Question</h2>
@@ -58,19 +96,37 @@ function DisplayControl() {
           </div>
         </div>
         <div className="remotes">
-          <Button variant="primary" className="btn-remote">
+          <Button
+            onClick={() => setActiveSlideState("image")}
+            variant={activeSlide === "image" ? "primary" : "secondary"}
+            className="btn-remote"
+          >
             <Icon name="image" color="inverse" size={24} />
             Show Image
-            <Icon
-              name="checkmark"
-              color="inverse"
-              size={20}
-              className="icon-checkmark"
-            />
+            {activeSlide === "image" && (
+              <Icon
+                name="checkmark"
+                color="inverse"
+                size={20}
+                className="icon-checkmark"
+              />
+            )}
           </Button>
-          <Button variant="secondary" className="btn-remote">
+          <Button
+            onClick={() => setActiveSlideState("rapidQuestion")}
+            variant={activeSlide === "rapidQuestion" ? "primary" : "secondary"}
+            className="btn-remote"
+          >
             <Icon name="question" color="inverse" size={24} />
             Show Question
+            {activeSlide === "rapidQuestion" && (
+              <Icon
+                name="checkmark"
+                color="inverse"
+                size={20}
+                className="icon-checkmark"
+              />
+            )}
           </Button>
         </div>
       </div>

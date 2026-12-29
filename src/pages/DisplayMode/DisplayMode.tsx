@@ -1,4 +1,4 @@
-import { act, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import "./DisplayMode.css";
 import { getContent } from "../../services/contentServices";
 import { getRapidQuestion } from "../../services/rapidQuestionService";
