@@ -43,6 +43,7 @@
 
     &.selected {
       border-color: var(--text-primary);
+      animation: button-press 300ms ease-in-out;
     }
   }
 
@@ -100,5 +101,23 @@
       height: 50px;
       width: 50px;
     }
+  }
+
+}
+
+@keyframes button-press {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  40% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
   }
 }

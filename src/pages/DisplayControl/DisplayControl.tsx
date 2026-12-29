@@ -5,7 +5,10 @@ import Button from "../../components/common/Button/Button";
 import RadioCard from "../../components/common/RadioCard/RadioCard";
 import { useEffect, useState } from "react";
 import Loading from "../../components/common/Loading/Loading";
-import { setActiveSlide, subscribeToDisplay } from "../../services/displayServices";
+import {
+  setActiveSlide,
+  subscribeToDisplay,
+} from "../../services/displayServices";
 import type { SlideType } from "../DisplayMode/DisplayMode";
 
 function DisplayControl() {
@@ -13,32 +16,22 @@ function DisplayControl() {
   const [activeSlide, setActiveSlideState] = useState<SlideType | null>(null);
 
   useEffect(() => {
-    const fetchDisplay = () => {
-      try {
-        subscribeToDisplay((slide) => {
-          setActiveSlideState(slide);
-        });
-      } catch (error) {
-        console.error("Failed to fetch display slides:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+    const unsubscribe = subscribeToDisplay((slide) => {
+      setActiveSlideState(slide);
+      setIsLoading(false);
+    });
 
-    fetchDisplay();
+    return unsubscribe;
   }, []);
 
-  useEffect(() => {
-    const handleActiveSlide = async () => {
-      try {
-        await setActiveSlide(activeSlide);
-      } catch (error) {
-        console.error("Failed to change slide:", error);
-      }
-    };
 
-    handleActiveSlide();
-  }, [activeSlide]);
+  const handleActiveSlide = async (slide: SlideType) => {
+    try {
+      await setActiveSlide(slide);
+    } catch (error) {
+      console.error("Failed to change slide:", error);
+    }
+  };
 
   return (
     <div className="display-control">
@@ -97,7 +90,7 @@ function DisplayControl() {
         </div>
         <div className="remotes">
           <Button
-            onClick={() => setActiveSlideState("image")}
+            onClick={() => handleActiveSlide("image")}
             variant={activeSlide === "image" ? "primary" : "secondary"}
             className="btn-remote"
           >
@@ -113,7 +106,7 @@ function DisplayControl() {
             )}
           </Button>
           <Button
-            onClick={() => setActiveSlideState("rapidQuestion")}
+            onClick={() => handleActiveSlide("rapidQuestion")}
             variant={activeSlide === "rapidQuestion" ? "primary" : "secondary"}
             className="btn-remote"
           >

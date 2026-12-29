@@ -27,6 +27,9 @@ function RapidQuestionSlide({
   const [isVoteA, setIsVoteA] = useState(false);
   const [isVoteB, setIsVoteB] = useState(false);
 
+  const [animatedPercentageA, setAnimatedPercentageA] = useState(0);
+  const [animatedPercentageB, setAnimatedPercentageB] = useState(0);
+
   const totalVotes = votes.votesA + votes.votesB;
 
   const percentageA =
@@ -69,21 +72,80 @@ function RapidQuestionSlide({
       setShowResults(false);
       setIsVoteA(false);
       setIsVoteB(false);
-    }, 5000);
+    }, 6000);
 
     return () => clearTimeout(timeout);
   }, [showResults]);
+
+  useEffect(() => {
+    if (!showResults) {
+      setAnimatedPercentageA(0);
+      setAnimatedPercentageB(0);
+      return;
+    }
+
+    const duration = 1500;
+    const startTime = performance.now();
+
+    let animationFrame: number;
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      const easing = 1 - Math.pow(1 - progress, 3);
+
+      setAnimatedPercentageA(Math.round(percentageA * easing));
+      setAnimatedPercentageB(Math.round(percentageB * easing));
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [showResults, percentageA, percentageB]);
+
+  useEffect(() => {
+    const handleKeyDown = async (event: KeyboardEvent) => {
+      if (event.code === "ArrowUp" || event.code === "Enter") {
+        setTimeout(() => {
+          handleVote("A");
+        }, 200);
+      }
+
+      if (event.code === "ArrowDown") {
+        setTimeout(() => {
+          handleVote("B");
+        }, 200);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <div className="rapid-question-slide">
       <h2>{question.question}</h2>
       <div className="answers">
         <button
-          className={`box-answer answer-a ${isVoteA ? "selected": ""}`}
+          className={`box-answer answer-a ${isVoteA ? "selected" : ""}`}
           disabled={!isInteractive || isLoading || showResults}
-          onClick={() => handleVote("A")}
+          onClick={() =>
+            setTimeout(() => {
+              handleVote("A");
+            }, 200)
+          }
         >
-          {showResults && <div className="percentage">{percentageA}%</div>}
+          {showResults && (
+            <div className="percentage">{animatedPercentageA}%</div>
+          )}
           {isVoteA && (
             <Icon name="checkmark" color="inverse" className="icon-checkmark" />
           )}
@@ -91,11 +153,17 @@ function RapidQuestionSlide({
         </button>
         <span className="text-or">OR</span>
         <button
-          className={`box-answer answer-b ${isVoteB ? "selected": ""}`}
+          className={`box-answer answer-b ${isVoteB ? "selected" : ""}`}
           disabled={!isInteractive || isLoading || showResults}
-          onClick={() => handleVote("B")}
+          onClick={() =>
+            setTimeout(() => {
+              handleVote("B");
+            }, 200)
+          }
         >
-           {showResults && <div className="percentage">{percentageB}%</div>}
+          {showResults && (
+            <div className="percentage">{animatedPercentageB}%</div>
+          )}
           {isVoteB && (
             <Icon name="checkmark" color="inverse" className="icon-checkmark" />
           )}
