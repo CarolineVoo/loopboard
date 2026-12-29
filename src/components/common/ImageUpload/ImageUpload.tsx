@@ -11,6 +11,7 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
   const [fileInfo, setFileInfo] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [isError, setIsError] = useState(false);
 
   const handleFile = (file: File) => {
     if (!file.type.startsWith("image/")) {
@@ -18,8 +19,10 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert("Image must be smaller than 5MB.");
+    if (file.size > 700 * 1024) {
+      console.error("Image must be smaller than 700 KB.");
+      setIsError(true);
+      handleRemoveImage();
       return;
     }
 
@@ -49,6 +52,20 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
     return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
   };
 
+  const fileName = (name: string | undefined): string => {
+    if (!name) return "";
+    
+    const extension = name.split(".").pop();
+    const baseName = name.substring(0, name.lastIndexOf("."));
+
+    return `${baseName.slice(0, 20)}.${extension}`;
+  };
+
+  function handleRemoveImage() {
+    onImageChange(null);
+    setImage(null);
+  }
+
   return (
     <div className="image-upload">
       <div
@@ -68,7 +85,7 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
           accept="image/*"
           onChange={(e) => {
             const file = e.target.files?.[0];
-
+            setIsError(false);
             if (file) {
               handleFile(file);
             }
@@ -90,13 +107,18 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
         <div className="upload-item">
           <Icon name="file" color="muted" size={24} />
           <div>
-            <p>{fileInfo?.name}</p>
+            <p>{fileName(fileInfo?.name)}</p>
             <p className="byte">{fileInfo && formatFileSize(fileInfo.size)}</p>
           </div>
-          <button className="btn-remove" onClick={() => setImage(null)}>
-              <Icon name="cross" color="muted" size={12} />
+          <button className="btn-remove" onClick={() => handleRemoveImage()}>
+            <Icon name="cross" color="muted" size={12} />
           </button>
-          {/* <img src={image} alt="Preview" /> */}
+        </div>
+      )}
+
+      {isError && (
+        <div className="error">
+          <p>Image must be smaller than 700 KB.</p>
         </div>
       )}
     </div>

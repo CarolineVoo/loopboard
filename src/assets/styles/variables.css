@@ -45,6 +45,7 @@
   --border-width-sm: 1px;
   --border-width: 2px;
   --border-width-md: 3px;
+  --border-width-lg: 4px;
 
   --mobile-break-point: 767px;
 }

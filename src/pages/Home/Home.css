@@ -5,6 +5,11 @@
     margin: var(--spacing) 0;
     border: var(--border-width-sm) solid var(--border);
     border-radius: var(--border-radius-md);
+
+    @media (max-width: 950px) {
+       padding: var(--spacing-md) var(--spacing-sm);
+    }
+
   }
 
   .header {

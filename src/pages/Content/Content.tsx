@@ -8,13 +8,18 @@ import Input from "../../components/common/Input/Input";
 import Loading from "../../components/common/Loading/Loading";
 import { saveContent } from "../../services/contentServices";
 import { fileToBase64 } from "../../utils/fileToBase64";
+import { useNavigate } from "react-router-dom";
 
 function Content() {
+  const navigate = useNavigate();
+  
   const [image, setImage] = useState<File | null>();
   const [question, setQuestion] = useState<string>("");
   const [answerA, setAnswerA] = useState<string>("");
   const [answerB, setAnswerB] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const isValidForm: boolean = (!!image || (!!question && !!answerA && !!answerB));
 
   const handleContent = async () => {
     setIsLoading(true);
@@ -37,11 +42,11 @@ function Content() {
       console.error("Failed to save content:", error);
     } finally {
       setIsLoading(false);
-
       setImage(null);
       setQuestion("");
       setAnswerA("");
       setAnswerB("");
+      navigate("/home");
     }
   };
 
@@ -60,7 +65,7 @@ function Content() {
             <div>
               <p className="title">Upload image</p>
               <p className="ingress">
-                Choose an image to use for the loop board.
+                Choose an image to use for the loop board, max 700 KB.
               </p>
             </div>
           </div>
@@ -80,7 +85,7 @@ function Content() {
             <Input
               label="Question"
               name="question"
-              placeholder="e.g Will you rather?"
+              placeholder="e.g Would you rather?"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
             />
@@ -104,7 +109,7 @@ function Content() {
           </div>
         </div>
 
-        <Button onClick={handleContent} icon="save">
+        <Button onClick={handleContent} icon="save" disabled={!isValidForm}>
           Save
         </Button>
       </div>

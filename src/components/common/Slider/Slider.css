@@ -21,6 +21,7 @@
   }
 
   .slider-content {
+    position: relative;
     border-radius: var(--border-radius-lg);
     background-color: #000;
     border: var(--border-width-sm) solid var(--border);
@@ -30,10 +31,13 @@
   }
 
   .slider-page {
-    position: relative;
+    position: absolute;
+    left: 0; 
+    right: 0; 
+    bottom: var(--spacing-sm);
+    margin-inline: auto; 
     display: block;
     background-color: #00000099;
-    margin: calc(var(--spacing-xl) * -1) auto 0 auto;
     width: fit-content;
     z-index: 20;
     padding: var(--spacing-xxs) var(--spacing-md);
@@ -52,7 +56,7 @@
       gap: var(--spacing);
       border: var(--border-width) solid var(--border);
       border-radius: var(--border-radius-lg);
-      padding: var(--spacing-md);
+      padding: var(--spacing-sm);
 
       &.active {
         border: var(--border-width) solid var(--primary);
@@ -148,7 +152,8 @@
       background-color: #00000099;
       height: 35px;
       width: 35px;
-      margin-bottom: 260px !important;
+      margin-bottom: 200px !important;
+      z-index: 5;
 
       .icon-arrow {
         height: 16px;
@@ -170,6 +175,7 @@
 
     .active-item {
       gap: var(--spacing-sm) !important;
+      padding: var(--spacing-xs) !important; 
     }
 
     .active-title {

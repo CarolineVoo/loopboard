@@ -20,6 +20,11 @@
     width: 100%;
     font-size: var(--font-xsmall);
   }
+
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
 }
 
 .btn-primary {

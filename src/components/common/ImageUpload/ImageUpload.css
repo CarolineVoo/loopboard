@@ -61,6 +61,14 @@
     }
   }
 
+  .error {
+    background-color: #FFEDEC;
+    border-left: var(--border-width-lg) solid #F49696;
+    margin-top: var(--spacing-md);
+    color: #EF4444;
+    padding: var(--spacing-sm);
+    font-size: 14px;
+  }
 
   @media screen and (max-width: 768px) {
     .icon-upload {
