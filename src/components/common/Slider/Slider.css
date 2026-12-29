@@ -46,7 +46,7 @@
   }
 
   .slider-active {
-    margin-top: var(--spacing-md);
+    margin-top: var(--spacing-lg);
     display: flex;
     gap: var(--spacing-md);
 
@@ -144,6 +144,10 @@
   @media (max-width: 950px) {
     .slider-content {
       height: 300px;
+    }
+
+    .slider-active {
+      margin-top: var(--spacing);
     }
 
     .btn-slider {

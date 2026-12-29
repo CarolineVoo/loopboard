@@ -8,6 +8,10 @@
 .wrapper {
   display: flex;
   height: 100%;
+
+  @media (max-width: 767px) {
+    height: auto;
+  }
 }
 
 .main-content {
@@ -17,7 +21,7 @@
   max-width: 1200px;
   padding: 0 var(--spacing-lg);
   margin: 0 auto;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
 
   @media (max-width: 767px) {
     padding: 0 var(--spacing-md);

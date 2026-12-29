@@ -4,9 +4,19 @@
   width: inherit;
   text-align: center;
 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   img {
     height: 100%;
     width: auto;
-    margin: 0 auto;
+
+    @media (max-width: 1150px) {
+      height: auto;
+      width: 100%;
+    }
   }
+
+
 }
