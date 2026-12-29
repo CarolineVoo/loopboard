@@ -39,7 +39,6 @@
     display: block;
     background-color: #00000099;
     width: fit-content;
-    z-index: 20;
     padding: var(--spacing-xxs) var(--spacing-md);
     border-radius: var(--border-radius-lg);
     border: var(--border-width-sm) solid var(--border);
