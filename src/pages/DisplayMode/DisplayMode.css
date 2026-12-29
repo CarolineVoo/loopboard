@@ -6,6 +6,8 @@
   height: 100%;
   background-color: #000;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
 
   img {
     width: 100%;
@@ -58,6 +60,7 @@
       .text-or {
         padding: var(--spacing-md);
         font-size: var(--font-small);
+        transform: translate(-50%, -50%);
       }
 
       .answer-a {
@@ -67,6 +70,23 @@
       .answer-b {
         box-shadow: 0 5px 0 #145619;
       }
+    }
+  }
+
+  .display-navigation {
+    display: none;
+    padding: var(--spacing-md);
+    justify-content: space-between;
+
+    button {
+      border: 0;
+      background-color: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    @media (max-width: 767px) {
+      display: flex;
     }
   }
 }

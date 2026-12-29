@@ -61,7 +61,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, 0%);
+    transform: translate(-50%, -10%);
     background-color: inherit;
     padding: var(--spacing-md);
     border-radius: 100px;

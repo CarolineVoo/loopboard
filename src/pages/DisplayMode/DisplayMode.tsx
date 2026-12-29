@@ -108,6 +108,21 @@ function DisplayMode() {
     };
   }, [image, rapidQuestion, activeSlide, isDisplayLoading, isLoading]);
 
+  function handleExit(): void {
+    navigate("/home");
+  }
+
+  async function handleNextSlide() {
+    const nextSlide: SlideType =
+      activeSlide === "image" ? "rapidQuestion" : "image";
+
+    try {
+      await setActiveSlide(nextSlide);
+    } catch (error) {
+      console.error("Failed to change slide:", error);
+    }
+  }
+
   return (
     <div className="display-mode">
       {activeSlide === "image" && image && <ImageSlide image={image} />}
@@ -116,6 +131,10 @@ function DisplayMode() {
           <RapidQuestionSlide question={rapidQuestion} isInteractive={true} />
         </div>
       )}
+      <div className="display-navigation">
+        <button onClick={handleExit}>↙ Exit</button>
+        <button onClick={handleNextSlide}>Next → </button>
+      </div>
       <Loading isLoading={isLoading} />
     </div>
   );
