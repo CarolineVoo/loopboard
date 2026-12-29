@@ -1,0 +1,72 @@
+.display-mode {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  z-index: 1;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .question-mode {
+    background-color: #1c1c1e;
+    height: 100%;
+
+    h2 {
+      font-size: 40px;
+    }
+
+    .answers {
+      gap: var(--spacing);
+      padding-bottom: var(--spacing-md);
+    }
+
+    .box-answer {
+      font-size: 50px;
+    }
+
+    .answer-a {
+      box-shadow: 0 10px 0 #91151d;
+    }
+
+    .answer-b {
+      box-shadow: 0 10px 0 #145619;
+    }
+
+    .text-or {
+      padding: var(--spacing);
+      font-size: var(--font-regular);
+    }
+
+    @media (max-width: 767px) {
+      h2 {
+        font-size: 30px;
+      }
+
+      p {
+        font-size: var(--font-regular);
+      }
+
+      .answers {
+        gap: var(--spacing-sm);
+      }
+
+      .text-or {
+        padding: var(--spacing-md);
+        font-size: var(--font-small);
+      }
+
+      .answer-a {
+        box-shadow: 0 5px 0 #91151d;
+      }
+
+      .answer-b {
+        box-shadow: 0 5px 0 #145619;
+      }
+    }
+  }
+}

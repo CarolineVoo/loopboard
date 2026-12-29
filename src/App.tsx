@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import image from "./assets/images/meny.jpg";
 import MobileNavigation from "./components/layout/MobileNavigation/MobileNavigation";
 import Home from "./pages/Home/Home";
+import DisplayMode from "./pages/DisplayMode/DisplayMode";
 
 function App() {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
@@ -49,6 +50,7 @@ function App() {
                 <Route path="/display-control" element={<DisplayControl />} />
                 <Route path="/content" element={<Content />} />
                 <Route path="/stats" element={<Stats />} />
+                <Route path="/display" element={<DisplayMode />} />
               </Routes>
             </main>
           </div>

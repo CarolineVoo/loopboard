@@ -7,8 +7,11 @@ import type { RapidQuestion } from "../../interfaces/rapidQuestion";
 import Loading from "../../components/common/Loading/Loading";
 import { getContent } from "../../services/contentServices";
 import { getRapidQuestion } from "../../services/rapidQuestionService";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate();
+  
   const [image, setImage] = useState<string | null>(null);
   const [rapidQuestion, setRapidQuestion] = useState<RapidQuestion | null>(
     null,
@@ -47,6 +50,7 @@ function Home() {
         ingress="Preview your content and launch the full screen experience."
         buttonText="Full screen mode"
         buttonIcon="fullMode"
+        onClick={() => navigate("/display")}
       />
       {isLoading ? (
         <Loading isLoading={isLoading} />
