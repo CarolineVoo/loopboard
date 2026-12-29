@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./DisplayMode.css";
-import { getContent } from "../../services/contentServices";
+import { subscribeToContent } from "../../services/contentServices";
 import { getRapidQuestion } from "../../services/rapidQuestionService";
 import type { RapidQuestion } from "../../interfaces/rapidQuestion";
 import ImageSlide from "../../components/slides/ImageSlide";
@@ -27,26 +27,24 @@ function DisplayMode() {
   const [isDisplayLoading, setIsDisplayLoading] = useState(true);
 
   useEffect(() => {
-    const fetchContent = async () => {
+    const unsubscribe = subscribeToContent(async (content) => {
       try {
-        const content = await getContent();
+        setImage(content?.image ?? null);
 
-        if (!content) return;
-
-        setImage(content.image ?? null);
-
-        if (content.activeQuestionId) {
+        if (content?.activeQuestionId) {
           const question = await getRapidQuestion(content.activeQuestionId);
           setRapidQuestion(question);
+        } else {
+          setRapidQuestion(null);
         }
       } catch (error) {
         console.error("Failed to fetch content:", error);
       } finally {
         setIsLoading(false);
       }
-    };
+    });
 
-    fetchContent();
+    return unsubscribe;
   }, []);
 
   useEffect(() => {
@@ -81,7 +79,7 @@ function DisplayMode() {
   useEffect(() => {
     const handleKeyDown = async (event: KeyboardEvent) => {
       if (event.code == "Escape") {
-        navigate("/home")
+        navigate("/home");
         return;
       }
 
@@ -115,7 +113,7 @@ function DisplayMode() {
       {activeSlide === "image" && image && <ImageSlide image={image} />}
       {activeSlide === "rapidQuestion" && rapidQuestion && (
         <div className="question-mode">
-          <RapidQuestionSlide question={rapidQuestion} disabled={false} />
+          <RapidQuestionSlide question={rapidQuestion} isInteractive={true} />
         </div>
       )}
       <Loading isLoading={isLoading} />

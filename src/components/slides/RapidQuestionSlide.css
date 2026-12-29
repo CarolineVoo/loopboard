@@ -24,6 +24,8 @@
 
   .box-answer {
     position: relative;
+    border: 0;
+    color: var(--text-primary);
     flex: 1;
     display: flex;
     align-items: center;
@@ -32,6 +34,16 @@
     font-weight: bold;
     font-size: var(--font-regular);
     border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    border: 7px solid transparent;
+
+    &:disabled {
+      cursor: unset;
+    }
+
+    &.selected {
+      border-color: var(--text-primary);
+    }
   }
 
   .answer-a {
@@ -56,9 +68,37 @@
     z-index: 1;
 
     @media (max-width: 950px) {
-       padding: var(--spacing-sm);
+      padding: var(--spacing-sm);
       font-size: var(--font-xsmall);
     }
   }
 
+  .percentage {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: var(--spacing-lg);
+    font-size: 65px;
+
+    @media (max-width: 950px) {
+      top: var(--spacing-md);
+      left: var(--spacing-md);
+      font-size: 35px;
+    }
+  }
+
+
+  .icon-checkmark {
+    position: absolute;
+    height: 70px;
+    width: 70px;
+    top: var(--spacing-lg);
+    right: var(--spacing-lg);
+
+    @media (max-width: 950px) {
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+      height: 50px;
+      width: 50px;
+    }
+  }
 }

@@ -30,7 +30,7 @@ function Slider({ image, rapidQuestion }: SliderProps) {
 
   if (rapidQuestion) {
     slides.push(
-      <RapidQuestionSlide question={rapidQuestion} disabled={true} />,
+      <RapidQuestionSlide question={rapidQuestion} isInteractive={false} />,
     );
   }
 

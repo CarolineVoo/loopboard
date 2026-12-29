@@ -2,8 +2,10 @@ import {
   collection,
   doc,
   getDoc,
+  onSnapshot,
   serverTimestamp,
   writeBatch,
+  type DocumentData,
 } from "firebase/firestore";
 import type { RapidQuestionInput } from "../interfaces/rapidQuestion";
 import { db } from "../firebase/firebase";
@@ -51,4 +53,14 @@ export async function saveContent(data: ContentInput) {
 
   batch.set(contentRef, contentData);
   await batch.commit();
+}
+
+export function subscribeToContent(
+  callback: (content: DocumentData | null) => void,
+) {
+  const contentRef = doc(db, "content", "current");
+
+  return onSnapshot(contentRef, (snapshot) => {
+    callback(snapshot.exists() ? snapshot.data() : null);
+  });
 }

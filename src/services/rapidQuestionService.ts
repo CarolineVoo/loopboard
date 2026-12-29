@@ -4,8 +4,10 @@ import {
   doc,
   getDoc,
   getDocs,
+  increment,
   orderBy,
   query,
+  updateDoc,
 } from "firebase/firestore";
 import { db } from "../firebase/firebase";
 import type { RapidQuestion } from "../interfaces/rapidQuestion";
@@ -43,10 +45,17 @@ export async function getRapidQuestion(
   } as RapidQuestion;
 }
 
-
 export async function deleteRapidQuestion(id: string) {
   if (!id) return;
 
   const questionRef = doc(db, "rapidQuestions", id);
   await deleteDoc(questionRef);
+}
+
+export async function voteRapidQuestion(id: string, option: "A" | "B") {
+  const questionRef = doc(db, "rapidQuestions", id);
+
+  await updateDoc(questionRef, {
+    [option === "A" ? "votesA" : "votesB"]: increment(1)
+  });
 }
