@@ -1,4 +1,5 @@
 import {
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -7,6 +8,7 @@ import {
   increment,
   orderBy,
   query,
+  Timestamp,
   updateDoc,
 } from "firebase/firestore";
 import { db } from "../firebase/firebase";
@@ -56,6 +58,10 @@ export async function voteRapidQuestion(id: string, option: "A" | "B") {
   const questionRef = doc(db, "rapidQuestions", id);
 
   await updateDoc(questionRef, {
-    [option === "A" ? "votesA" : "votesB"]: increment(1)
+    [option === "A" ? "votesA" : "votesB"]: increment(1),
+    responses: arrayUnion({
+      answer: option,
+      answeredAt: Timestamp.now(),
+    }),
   });
 }

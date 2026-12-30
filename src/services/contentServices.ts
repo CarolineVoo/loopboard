@@ -46,6 +46,7 @@ export async function saveContent(data: ContentInput) {
       votesA: 0,
       votesB: 0,
       createdAt: serverTimestamp(),
+      responses: []
     });
 
     contentData.activeQuestionId = questionRef.id;

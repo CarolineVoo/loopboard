@@ -8,6 +8,12 @@ export interface RapidQuestion {
   votesA: number;
   votesB: number;
   createdAt: Timestamp;
+  responses: RapidQuestionResponse[];
+}
+
+export interface RapidQuestionResponse {
+  answer: "A" | "B";
+  answerAt: Timestamp;
 }
 
 export interface RapidQuestionInput {
