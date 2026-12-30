@@ -6,7 +6,7 @@ import Content from "./pages/Content/Content";
 import Stats from "./pages/Stats/Stats";
 import Sidebar from "./components/layout/Sidebar/Sidebar";
 import { useEffect, useState } from "react";
-// import image from "./assets/images/meny.jpg";
+import image from "./assets/images/meny.jpg";
 import MobileNavigation from "./components/layout/MobileNavigation/MobileNavigation";
 import Home from "./pages/Home/Home";
 import DisplayMode from "./pages/DisplayMode/DisplayMode";
@@ -55,9 +55,9 @@ function App() {
             </main>
           </div>
 
-          {/* <div className="image">
+          <div className="image">
             <img src={image} alt="Meny" />
-          </div> */}
+          </div>
         </div>
       </HashRouter>
     </>
