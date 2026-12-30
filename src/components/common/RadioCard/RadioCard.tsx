@@ -7,7 +7,7 @@ interface RadioCardProps {
   icon?: IconName;
   name: string;
   // value: string;
-  checked?: boolean;
+  // checked?: boolean;
   disabled?: boolean;
   iconClassName?: string;
   // onChange: (value: string) => void;
@@ -18,7 +18,6 @@ function RadioCard({
   description,
   icon,
   name,
-  checked = false,
   disabled = false,
   iconClassName,
 }: RadioCardProps) {
