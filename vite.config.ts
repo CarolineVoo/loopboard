@@ -1,18 +1,16 @@
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import { defineConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 
-// https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    apply: "serve",
   },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
-    svgr()
+    svgr(),
   ],
-  base: '/loopboard/',
-})
+  base: mode === "development" ? "/loopboard/dev/" : "/loopboard/",
+}));

@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build:prod",
+    "build:dev": "tsc -b && vite build --mode development",
+    "build:prod": "tsc -b && vite build --mode production",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "predeploy:dev": "npm run build:dev",
+    "deploy:dev": "gh-pages -d dist --dest dev",
+    "predeploy:prod": "npm run build:prod",
+    "deploy:prod": "gh-pages -d dist --add"
   },
   "dependencies": {
     "firebase": "^13.5.1",
