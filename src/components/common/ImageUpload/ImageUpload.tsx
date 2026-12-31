@@ -97,7 +97,7 @@ function ImageUpload({ onImageChange }: ImageUploadProps) {
         ) : (
           <div className="upload-content">
             <Icon name="upload" size={75} className="icon-upload" />
-            <p className="text">Click to upload or frag and drop</p>
+            <p className="text">Click to upload or drag and drop</p>
             <p className="ingress">JPG, PNG or WEBP &#x2022; Max 5MB</p>
           </div>
         )}

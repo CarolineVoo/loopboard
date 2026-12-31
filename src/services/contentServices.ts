@@ -46,13 +46,13 @@ export async function saveContent(data: ContentInput) {
       votesA: 0,
       votesB: 0,
       createdAt: serverTimestamp(),
-      responses: []
+      responses: [],
     });
 
     contentData.activeQuestionId = questionRef.id;
   }
 
-  batch.set(contentRef, contentData);
+  batch.set(contentRef, contentData, { merge: true });
   await batch.commit();
 }
 
